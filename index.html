@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bidya Debnath</title>
+<meta name="description" content="Bidya Debnath — antenna and RF researcher at Mississippi State University working on physically connected, reconfigurable UAV swarm-based phased arrays.">
+<meta property="og:title" content="Bidya Debnath — UAV Swarm-Based Antenna Arrays">
+<meta property="og:description" content="Research on physically connected, reconfigurable UAV swarm-based phased arrays for future wireless systems.">
+<meta property="og:image" content="media/docking-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F8; --surface:#FFFFFF; --ink:#14213A; --muted:#56637A; --line:#D8DEE7;
+  --signal:#0E7A86; --signal-soft:#DCEFF1; --beam:#D9902A; --beam-soft:rgba(217,144,42,.16);
+  --grid:#C9D2DE; --alert:#B8432F;
+  --s-bio:#ECF2FA; --s-skills:#EAF5F2; --s-projects:#F8F3EA; --s-pubs:#F2F0F9; --s-awards:#FCF3E3; --s-teach:#EDF6EC; --s-mentor:#F9EDF0; --s-exp:#EEF0F4; --s-contact:#E7F2F7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1726; --surface:#162033; --ink:#E6EBF2; --muted:#9AA7BA; --line:#26334A;
+    --signal:#4FC1CC; --signal-soft:#16333B; --beam:#F0B254; --beam-soft:rgba(240,178,84,.18);
+    --grid:#2C3A52; --alert:#F08A72;
+  --s-bio:#132036; --s-skills:#11272A; --s-projects:#221F1B; --s-pubs:#1C1B2E; --s-awards:#262014; --s-teach:#15241A; --s-mentor:#28181E; --s-exp:#181E28; --s-contact:#112532;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1726; --surface:#162033; --ink:#E6EBF2; --muted:#9AA7BA; --line:#26334A;
+  --signal:#4FC1CC; --signal-soft:#16333B; --beam:#F0B254; --beam-soft:rgba(240,178,84,.18);
+  --grid:#2C3A52; --alert:#F08A72;
+  --s-bio:#132036; --s-skills:#11272A; --s-projects:#221F1B; --s-pubs:#1C1B2E; --s-awards:#262014; --s-teach:#15241A; --s-mentor:#28181E; --s-exp:#181E28; --s-contact:#112532;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font:400 1.0625rem/1.6 "Source Sans 3", system-ui, sans-serif; -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora, system-ui, sans-serif; line-height:1.2; margin:0; letter-spacing:-.01em}
+a{color:var(--signal); text-underline-offset:3px; text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:3px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* top bar */
+.bar{position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex; align-items:center; gap:24px; height:60px}
+.brand{font-family:Sora; font-weight:600; color:var(--ink); text-decoration:none; white-space:nowrap}
+.bar nav{display:flex; gap:20px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{color:var(--muted); text-decoration:none; font-size:.95rem; white-space:nowrap}
+.bar nav a:hover{color:var(--ink)}
+@media (max-width:760px){ .brand{display:none} .bar nav{margin-left:0} }
+
+/* hero */
+.hero{padding:72px 0 56px; border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem); font-weight:700}
+.role{font-size:1.2rem; color:var(--muted); margin:14px 0 22px}
+.lede{font-size:1.2rem; max-width:34em; margin:0 0 28px}
+.links{display:flex; flex-wrap:wrap; gap:10px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border:1px solid var(--line);
+  border-radius:999px; background:var(--surface); color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem}
+.btn:hover{border-color:var(--signal); color:var(--signal)}
+.btn.primary{background:var(--signal); border-color:var(--signal); color:var(--paper)}
+.btn.primary:hover{filter:brightness(1.08); color:var(--paper)}
+.slides{margin:0; width:100%}
+.slides canvas{width:100%; height:auto; display:block}
+.slide-cap{display:grid; grid-template-columns:1fr auto; gap:2px 16px; margin-top:8px; align-items:baseline}
+.slide-cap strong{font-family:Sora; font-weight:600; font-size:1rem}
+.slide-cap #slide-stat{color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; text-align:right}
+.slide-cap #slide-text{grid-column:1/3; color:var(--muted); font-size:.95rem; min-height:3em}
+.slide-dots{display:flex; gap:6px; margin-top:10px}
+.slide-dots span{width:22px; height:3px; border-radius:2px; background:var(--line)}
+.slide-dots span.on{background:var(--beam)}
+@media (max-width:860px){ .hero .wrap{grid-template-columns:1fr} .hero{padding:44px 0 36px} }
+
+/* sections */
+section{padding:72px 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.head{display:grid; grid-template-columns:220px 1fr; gap:40px}
+.head > h2{font-size:1.6rem; font-weight:600}
+@media (max-width:860px){ .head{grid-template-columns:1fr; gap:20px} section{padding:52px 0} }
+.prose{max-width:40em}
+.prose p{margin:0 0 1em}
+
+#bio{background:var(--s-bio)} #skills{background:var(--s-skills)} #projects{background:var(--s-projects)}
+#publications{background:var(--s-pubs)} #awards{background:var(--s-awards)} #teaching{background:var(--s-teach)}
+#mentorship{background:var(--s-mentor)} #experience{background:var(--s-exp)} #contact{background:var(--s-contact)}
+section{border-bottom:0}
+/* bio */
+.bio{display:block}
+.bio img{width:100%; aspect-ratio:1/1; object-fit:cover; object-position:top; border-radius:12px; display:block}
+@media (max-width:600px){ .bio{grid-template-columns:1fr} .bio img{max-width:200px} }
+.edu-h{font-size:1.1rem; font-weight:600; margin:28px 0 10px}
+.edu{margin:0; display:grid; gap:16px}
+.edu dt{font-weight:700}
+.edu dd{margin:2px 0 0; color:var(--muted)}
+.edu .edu-note{font-size:.95rem}
+.facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px 28px; margin:28px 0 0; padding:0; list-style:none}
+.facts dt{font-weight:700}
+.facts dd{margin:2px 0 0; color:var(--muted)}
+.video{margin:40px 0 0}
+.video video{width:100%; border-radius:12px; display:block; background:#000}
+.video figcaption{color:var(--muted); font-size:.95rem; margin-top:8px}
+
+/* research interests */
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:0; list-style:none}
+.tags li{background:var(--signal-soft); color:var(--ink); padding:5px 12px; border-radius:6px; font-size:.95rem}
+.skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px}
+.skills h3{font-size:1rem; font-weight:600; margin-bottom:6px}
+.skills p{margin:0; color:var(--muted)}
+
+/* projects */
+.project{padding:28px 0; border-top:1px solid var(--line)}
+.project:first-child{border-top:0; padding-top:0}
+.project .when{color:var(--muted); font-size:.95rem; font-variant-numeric:tabular-nums}
+.project h3{font-size:1.25rem; font-weight:600; margin:4px 0 10px; max-width:32em}
+.project ul{margin:0; padding-left:1.1em; max-width:42em}
+.project .lead{margin:0 0 12px; max-width:42em}
+.project .apps{margin:12px 0 0; max-width:42em; color:var(--muted)}
+.project .apps strong{color:var(--ink); font-weight:600}
+.project .apps a{margin-left:6px; white-space:nowrap}
+.project li{margin:4px 0}
+.concept{margin:18px 0 0; max-width:680px}
+.concept canvas{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+.concept figcaption{color:var(--muted); font-size:.92rem; margin-top:8px}
+.project .clip{margin:18px 0 0; max-width:640px}
+.project .clip video{width:100%; border-radius:10px; display:block; background:#000}
+.project .clip figcaption{color:var(--muted); font-size:.92rem; margin-top:6px}
+.subhead{font-size:1.1rem; font-weight:600; margin:40px 0 4px; color:var(--muted)}
+
+/* publications */
+.filters{display:flex; gap:8px; margin:0 0 24px; flex-wrap:wrap}
+.filters button{font:600 .92rem "Source Sans 3", sans-serif; padding:7px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--surface); color:var(--muted); cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.pubs{list-style:none; margin:0; padding:0}
+.pub{display:grid; grid-template-columns:64px 1fr; gap:16px; padding:16px 0; border-top:1px solid var(--line)}
+.pub:first-child{border-top:0}
+.pub .yr{font-family:Sora; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums}
+.pub .t{font-weight:600; display:block}
+.pub .a{color:var(--muted); display:block}
+.pub .a b{color:var(--ink); font-weight:700}
+.pub .v{font-style:italic; display:block}
+.pub .kind{display:inline-block; font-size:.8rem; font-weight:600; padding:1px 8px; border-radius:4px; margin-right:6px;
+  background:var(--beam-soft); color:var(--ink); font-style:normal}
+.pub .kind.j{background:var(--signal-soft)}
+.pub[hidden]{display:none}
+@media (max-width:600px){ .pub{grid-template-columns:1fr; gap:2px} }
+.talks{list-style:none; margin:0; padding:0}
+.talks li{padding:10px 0; border-top:1px solid var(--line)}
+.talks li:first-child{border-top:0}
+.talks .meta{color:var(--muted); display:block; font-size:.95rem}
+
+/* awards */
+.awards{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+.awards li{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--beam); border-radius:8px; padding:18px 20px}
+.awards strong{display:block; font-family:Sora; font-weight:600; font-size:1.05rem; line-height:1.3}
+.awards span{color:var(--muted); font-size:.95rem}
+
+/* timeline lists */
+.tl{list-style:none; margin:0; padding:0}
+.tl li{display:grid; grid-template-columns:170px 1fr; gap:20px; padding:14px 0; border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .d{color:var(--muted); font-size:.95rem; font-variant-numeric:tabular-nums}
+.tl .d small{font-size:.85rem}
+#mentorship .tl li{grid-template-columns:140px 1fr; gap:14px}
+#mentorship .tl .d{color:var(--ink); font-weight:600}
+#mentorship .tl .d small{color:var(--muted); font-weight:400}
+#mentorship .prose{margin-bottom:28px}
+@media (max-width:600px){ #mentorship .tl li{grid-template-columns:1fr; gap:2px} }
+.tl strong{display:block}
+.tl .o{color:var(--muted)}
+.tl ul{margin:6px 0 0; padding-left:1.1em}
+@media (max-width:600px){ .tl li{grid-template-columns:1fr; gap:2px} }
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:40px}
+@media (max-width:860px){ .cols{grid-template-columns:1fr} }
+.cols h3{font-size:1.1rem; font-weight:600; margin:0 0 8px}
+
+/* contact */
+.contact{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px}
+.contact h3{font-size:1rem; font-weight:600; margin-bottom:4px}
+.contact p{margin:0; color:var(--muted)}
+footer{padding:28px 0 40px; color:var(--muted); font-size:.92rem}
+footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.theme{background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:5px 12px; font:inherit; cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Bidya Debnath</a>
+    <nav aria-label="Sections">
+      <a href="#bio">Bio</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#awards">Awards</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Bidya Debnath</h1>
+      <p class="role">RF and Antenna Engineer · Ph.D., Electrical and Computer Engineering, Mississippi State University</p>
+      <p class="lede">I turn antenna ideas into working systems, from the first sketch to flight-tested hardware. My research focuses on UAV swarm-based phased arrays: antennas built from many flying elements that can reconfigure, steer and deploy wherever they're needed. I work across the full design cycle, from electromagnetic modeling and RF hardware to measurement and real-world validation, to build adaptable wireless systems for the future.</p>
+      <div class="links">
+        <a class="btn primary" href="#publications">See publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=rjhWCs0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/bidya-debnath124/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:bidyaeee@gmail.com">Email</a>
+      </div>
+    </div>
+    <figure class="slides" aria-label="Animated slides of a 57-drone, three-layer UAV swarm phased array: its 3D beam pattern, docking into a powered rigid array, satellite tracking, radar surveillance, and a temporary cell tower over a disaster area">
+      <canvas id="swarm" width="900" height="580" aria-hidden="true"></canvas>
+      <figcaption class="slide-cap"><strong id="slide-title"></strong><span id="slide-stat"></span><span id="slide-text"></span></figcaption>
+      <div class="slide-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </figure>
+  </div>
+</div>
+
+<section id="bio">
+  <div class="wrap head">
+    <h2>Bio</h2>
+    <div>
+      <div class="bio">
+        <div class="prose">
+          <p>Bidya began her engineering path in Bangladesh at BUET, where she served as Vice Chair of the IEEE Women in Engineering student branch and organized career and recruitment events. After working as an R&amp;D engineer designing cast-resin transformers at Energypac Engineering, she came to Mississippi State University in 2022 for her Ph.D. There she has taught RF, antenna and circuits courses, mentored undergraduate and high school researchers, and represented the Bagley College of Engineering as a Graduate Ambassador.</p>
+          <h3 class="edu-h">Education</h3>
+          <dl class="edu">
+            <div><dt>Ph.D., Electrical and Computer Engineering</dt><dd>Mississippi State University, 2022–2026</dd><dd class="edu-note">Advisor: Dr. Junming Diao</dd><dd class="edu-note">Dissertation: <em>Development, Analysis, and Verification of Physically Connected and Reconfigurable UAV Swarm-Based Antenna Arrays for Future Wireless Systems</em></dd></div>
+            <div><dt>B.Sc., Electrical and Electronics Engineering</dt><dd>Bangladesh University of Engineering and Technology (BUET), 2015–2019</dd><dd class="edu-note">Thesis: <em>Optimization of Electric Vehicle Charging to Shave Peak Load for Integration in Smart Grid</em></dd></div>
+          </dl>
+        </div>
+      </div>
+      <figure class="video">
+        <video controls preload="none" poster="media/overview-poster.jpg">
+          <source src="media/research-overview.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="media/research-overview.mp4">Download it instead.</a>
+        </video>
+        <figcaption>Mississippi State University's feature on Bidya, selected as a Graduate Ambassador of the Bagley College of Engineering (1.5 min).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap head">
+    <h2>Skills</h2>
+    <div>
+      <ul class="tags">
+        <li>Phased array antennas</li><li>Distributed beamforming</li><li>Beam steering</li>
+        <li>UAV-based distributed arrays</li><li>Software-defined radio</li><li>Array optimization</li><li>RF circuit design</li>
+      </ul>
+      <div class="skills">
+        <div><h3>RF and antenna design</h3><p>Full-wave simulation in ANSYS HFSS: array optimization, impedance matching, and near- and far-field characterization.</p></div>
+        <div><h3>Measurement automation</h3><p>Anechoic chamber pattern measurements, with C++ frameworks that drive Keysight and Agilent instruments for repeatable RF characterization.</p></div>
+        <div><h3>SDR experiments</h3><p>Low-SNR reception on Ettus B210 radios, using coherent time integration to raise detection sensitivity.</p></div>
+        <div><h3>UAV swarm control</h3><p>Autonomous flight and swarm coordination with Pixhawk flight controllers and onboard Raspberry Pi.</p></div>
+      </div>
+      <p style="color:var(--muted); margin:24px 0 0">Tools: ANSYS HFSS, MATLAB, Python, C++, GNU Radio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap head">
+    <h2>Projects</h2>
+    <div>
+      <article class="project">
+        <div class="when">Jun 2024 – Dec 2025</div>
+        <h3>MagSafe-inspired RF interconnects for UAV swarm-based phased arrays</h3>
+        <p class="lead">Free-flying drone arrays struggle on three fronts at once: drones must keep wide gaps to avoid collisions, every drone needs its own clock kept in sync, and flight time is capped by onboard batteries. This project removes the independence instead of managing it. Neighboring UAVs dock mid-flight through a magnetic, self-aligning RF/DC connector and become one rigid, phase-coherent antenna.</p>
+        <ul>
+          <li>A hands-free magnetic connector that carries RF and DC power at once, with 0.2 dB insertion loss at 300 MHz and 0.03 Ω DC resistance.</li>
+          <li>Repeatable and vibration-tolerant: ten disconnect–reconnect cycles gave overlapping responses, and with rotors running the link held within about 0.003 dB and 0.05°.</li>
+          <li>Shared power: delivered up to 5.2 A (91 W) to a load UAV from a supply UAV or a ground tether, opening a path to longer missions.</li>
+          <li>A two-UAV prototype at 300 MHz steered its beam to −45°, 0° and +45°, both in the anechoic chamber and in flight, from a single wired RF feed.</li>
+          <li>Simulations show that tighter, fixed spacing allows aperiodic layouts with lower and more stable sidelobes than collision-limited free-flying swarms.</li>
+        </ul>
+        <p class="apps"><strong>Applications:</strong> phase-coherent airborne communication, radar and remote sensing. <a href="https://doi.org/10.1109/OJAP.2026.3740593" target="_blank" rel="noopener">Read the paper</a></p>
+        <figure class="concept"><canvas data-concept="docking" width="960" height="600" aria-hidden="true"></canvas><figcaption>Left: free-flying drones drift with the wind, and the chart shows how quickly array gain falls as position error grows. They also need wireless synchronization and run on their own batteries. Right: docked load UAVs form one rigid array with a wired RF path and steer a stable beam. Power can come from either of two alternatives: a battery-carrying supply UAV or a tethered UAV fed from the ground.</figcaption></figure>
+        <figure class="clip">
+          <video controls muted playsinline preload="none" poster="media/docking-poster.jpg">
+            <source src="media/docking-demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>Two UAVs docking and undocking in flight with the magnetic RF connector.</figcaption>
+        </figure>
+      </article>
+      <article class="project">
+        <div class="when">Jun 2023 – May 2024</div>
+        <h3>UAV swarm-based reconfigurable Yagi–Uda antenna</h3>
+        <p class="lead">Active swarm arrays need every drone frequency- and phase-synchronized and held within a fraction of a wavelength. A 0.23λ slip of a Yagi's driven element alone can drop its gain from 12.1 dB to −20 dB. This design avoids both problems: only one element is powered, the rest are passive, and magnets lock the flying modules together at the right spacing.</p>
+        <ul>
+          <li>A nine-element, 500 MHz Yagi–Uda antenna spread across three UAVs, three elements each, joined by magnetic connections and carbon-fiber rods.</li>
+          <li>Modular gain: simulations show gain rising from 7.35 dB with one UAV to 16.5 dB with ten, and measurements showed about 5 dB more gain going from one UAV to three.</li>
+          <li>Stable in flight: the received signal varied by only 0.2, 0.5 and 0.8 dB for one, two and three UAVs over extended tests.</li>
+          <li>Modules launch separately and assemble in the air, and the design scales from 250 MHz to 2 GHz by changing the number of elements per UAV.</li>
+        </ul>
+        <p class="apps"><strong>Applications:</strong> rapidly deployable high-gain links, for example in disaster zones without fixed infrastructure. <a href="https://doi.org/10.1109/TAP.2024.3521232" target="_blank" rel="noopener">Read the paper</a></p>
+        <figure class="concept"><canvas data-concept="yagi" width="760" height="340" aria-hidden="true"></canvas><figcaption>Each UAV module carries three elements. As modules dock, the antenna grows and its gain climbs, following the simulated values from the paper. Only the first UAV feeds the antenna.</figcaption></figure>
+        <figure class="clip">
+          <video controls playsinline preload="none" poster="media/yagi-poster.jpg">
+            <source src="media/yagi-flight.mp4" type="video/mp4">
+          </video>
+          <figcaption>Flight demonstration: magnetically connected UAVs forming a reconfigurable Yagi–Uda antenna. Supplementary video to the 2025 <em>IEEE Transactions on Antennas and Propagation</em> paper.</figcaption>
+        </figure>
+      </article>
+      <article class="project">
+        <div class="when">Jan 2023 – May 2023</div>
+        <h3>Optimized 3D aperiodic rotated-dipole UAV array with near-isotropic full scan range</h3>
+        <p class="lead">Flat phased arrays lose gain and widen their beams as they steer away from broadside, and typically cover only about ±40° to ±50°. Conformal arrays scan wider but use only part of their elements for each beam. This work places UAV-mounted dipoles in 3D and rotates each one so the array performs almost the same in every direction.</p>
+        <ul>
+          <li>A genetic algorithm optimizes every UAV's position and every dipole's rotation to minimize variation in gain, beamwidth and peak sidelobe level over all steering angles.</li>
+          <li>Rotated dipoles come close to an ideal point-source array and clearly outperform a traditional hexagonal conformal array, with every element contributing to every beam.</li>
+          <li>A 6 × 6 UAV-mounted rotated-dipole array at 1 GHz, evaluated with chamber-measured element patterns, varied only 2.9 dB in gain, 0.25° in beamwidth and 1.84 dB in sidelobe level across the full scan.</li>
+        </ul>
+        <p class="apps"><strong>Applications:</strong> radar, air traffic control, satellite-to-ground and 5G communication. <a href="https://doi.org/10.1109/TAP.2025.3616221" target="_blank" rel="noopener">Read the paper</a></p>
+        <figure class="concept"><canvas data-concept="tracking" width="1100" height="640" aria-hidden="true"></canvas><figcaption>The proposed 3D array steers one beam across the whole sphere, tracking moving satellites, aircraft above and below the swarm, and ground stations. The pattern, with its main beam and sidelobes, is calculated from an illustrative 40-element 3D array.</figcaption></figure>
+        <figure class="concept"><canvas data-concept="isotropic" width="880" height="340" aria-hidden="true"></canvas><figcaption>Left: each array in an isometric xyz view (amber arrow = beam direction) with illustrative color-mapped UV plots for the upper and lower hemispheres. Right: the paper's analytical gain, half-power beamwidth and peak sidelobe level over the full ±180° steering range, comparing a conventional conformal hexagonal array with the proposed array using ideal point sources and rotated dipoles. The shaded bands lie beyond the ±40° to ±50° reach of planar arrays.</figcaption></figure>
+      </article>
+
+      <p class="subhead">Collaborations</p>
+      <article class="project">
+        <div class="when">Sep 2024 – Dec 2024 · Dept. of Wildlife, Fisheries and Aquaculture</div>
+        <h3>Robbing the poor to feed the rich: tracking robber bees with harmonic radar</h3>
+        <p class="lead">Robber bees raid weaker colonies and can carry parasite-borne disease between hives. To follow them, bees are fitted with tiny passive tags and tracked with harmonic radar. Bidya built and tested the receiving side.</p>
+        <ul>
+          <li>A receiver chain of antenna, low-noise block downconverter (LNB) powered through a bias tee, and an Ettus B210 software-defined radio, bringing an 18.4 GHz signal down to 1 GHz.</li>
+          <li>Coherent time integration written as a custom GNU Radio block. In bench tests the SNR rose from about 10 dB to 35 dB as more windows were integrated, trading processing time for sensitivity.</li>
+          <li>Screened 35 bee tags with 2-minute observations, comparing returns with and without each tag.</li>
+        </ul>
+        <figure class="concept"><canvas data-concept="bees" width="760" height="340" aria-hidden="true"></canvas><figcaption>Concept: the radar transmits at f, the bee's tag answers at 2f, and coherent integration lifts the faint echo out of the noise, so robber bees can be tracked between colonies.</figcaption></figure>
+      </article>
+      <article class="project">
+        <div class="when">Aug 2023 – Dec 2023</div>
+        <h3>FMCW radar-based traffic motion classification</h3>
+        <ul>
+          <li>A feature-level fusion CNN combining radar range profiles and micro-Doppler signatures, improving traffic-signaling gesture recognition for driver-assistance systems.</li>
+        </ul>
+        <figure class="concept"><canvas data-concept="fmcw" width="760" height="340" aria-hidden="true"></canvas><figcaption>Concept: range profiles and micro-Doppler signatures from a car's radar are fused in one CNN to read a traffic officer's gestures, for driver-assistance systems.</figcaption></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap head">
+    <h2>Publications</h2>
+    <div>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button type="button" data-f="all" aria-pressed="true">All (11)</button>
+        <button type="button" data-f="j" aria-pressed="false">Journals (4)</button>
+        <button type="button" data-f="c" aria-pressed="false">Conferences (7)</button>
+      </div>
+      <ol class="pubs" reversed>
+        <li class="pub" data-k="j"><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1109/OJAP.2026.3740593" target="_blank" rel="noopener">Experimental Demonstration of Phase-Coherent UAV Swarm-Based Phased Arrays With Extended Operation Using a Magnetic RF/DC Docking Connector</a>
+          <span class="a"><b>B. Debnath</b>, M. M. Begum, P. Neupane, B. E. Molen, J. Diao</span>
+          <span class="v"><span class="kind j">Journal</span>IEEE Open Journal of Antennas and Propagation</span></div></li>
+        <li class="pub" data-k="j"><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1109/TAP.2026.3655459" target="_blank" rel="noopener">Low Sidelobe Design for Small-Scale Sparse Array Antennas Using Mechanical Rotation</a>
+          <span class="a">M. M. Begum, <b>B. Debnath</b>, B. E. Molen, J. Diao</span>
+          <span class="v"><span class="kind j">Journal</span>IEEE Transactions on Antennas and Propagation, vol. 74, no. 4, pp. 3687–3692</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.1109/AP-S/USNC-URSI60190.2026.11675738" target="_blank" rel="noopener">Theory-to-Practice Development and Experimental Demonstration of Beam Steering in a UAV Swarm-Based Phased Array System</a>
+          <span class="a">J. Diao, <b>B. Debnath</b>, M. M. Begum, P. Neupane, B. E. Molen</span>
+          <span class="v"><span class="kind">Conference</span>IEEE AP-S/USNC-URSI, Detroit, MI, pp. 21–24</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2026</span><div>
+          <a class="t" href="https://doi.org/10.23919/NRSM68586.2026.11550880" target="_blank" rel="noopener">Enabling Practical UAV-Swarm Based Phased Arrays Through Magnetic RF Connectors</a>
+          <span class="a">J. Diao, <b>B. Debnath</b>, M. M. Begum, P. Neupane, B. E. Molen</span>
+          <span class="v"><span class="kind">Conference</span>USNC-URSI National Radio Science Meeting, Boulder, CO, p. 284</span></div></li>
+        <li class="pub" data-k="j"><span class="yr">2025</span><div>
+          <a class="t" href="https://ieeexplore.ieee.org/document/11194081" target="_blank" rel="noopener">Design and Optimization of UAV Swarm-Based Phased Arrays for Near-Isotropic Full Scan Range</a>
+          <span class="a"><b>B. Debnath</b>, J. Diao</span>
+          <span class="v"><span class="kind j">Journal</span>IEEE Transactions on Antennas and Propagation</span></div></li>
+        <li class="pub" data-k="j"><span class="yr">2025</span><div>
+          <a class="t" href="https://ieeexplore.ieee.org/document/10818494" target="_blank" rel="noopener">Experimental Demonstration of Flying UAV Swarm-Based Reconfigurable Yagi–Uda Antennas</a>
+          <span class="a">J. Diao, <b>B. Debnath</b>, M. M. Begum, B. E. Molen, R. Subedi</span>
+          <span class="v"><span class="kind j">Journal</span>IEEE Transactions on Antennas and Propagation, vol. 73, no. 5, pp. 2971–2978</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2025</span><div>
+          <a class="t" href="https://doi.org/10.1109/AP-S/CNC-USNC-URSI55537.2025.11266273" target="_blank" rel="noopener">Design and Experimental Verification of a Reconfigurable Yagi-Uda Antenna Enabled by Multiple Magnetically-Connected Flying UAVs</a>
+          <span class="a">J. Diao, <b>B. Debnath</b>, M. M. Begum, B. E. Molen, R. Subedi</span>
+          <span class="v"><span class="kind">Conference</span>IEEE AP-S/CNC-USNC-URSI, Ottawa, Canada, pp. 1701–1704</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2024</span><div>
+          <a class="t" href="https://doi.org/10.1109/RadarConf2458775.2024.10548322" target="_blank" rel="noopener">FMCW Radar Range Profile and Micro-Doppler Signature Fusion for Improved Traffic Signaling Motion Classification</a>
+          <span class="a"><b>B. Debnath</b>, I. A. Ebu, S. Biswas, A. C. Gurbuz, J. E. Ball</span>
+          <span class="v"><span class="kind">Conference</span>IEEE Radar Conference (RadarConf24), Denver, CO</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2020</span><div>
+          <a class="t" href="https://doi.org/10.1109/TENSYMP50017.2020.9231029" target="_blank" rel="noopener">Optimization of Electric Vehicle Charging to Shave Peak Load for Integration in Smart Grid</a>
+          <span class="a"><b>B. Debnath</b>, S. Biswas, M. F. Uddin</span>
+          <span class="v"><span class="kind">Conference</span>IEEE Region 10 Symposium (TENSYMP), Dhaka, Bangladesh, pp. 483–488</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2019</span><div>
+          <a class="t" href="https://doi.org/10.1109/TENCON.2019.8929270" target="_blank" rel="noopener">Autonomous Trash Collector Based on Object Detection Using Deep Neural Network</a>
+          <span class="a">S. Hossain, <b>B. Debnath</b>, A. Anika, M. Junaed-Al-Hossain, S. Biswas, C. Shahnaz</span>
+          <span class="v"><span class="kind">Conference</span>IEEE TENCON 2019, Kochi, India, pp. 1406–1410</span></div></li>
+        <li class="pub" data-k="c"><span class="yr">2019</span><div>
+          <a class="t" href="https://doi.org/10.1109/BECITHCON48839.2019.9063187" target="_blank" rel="noopener">Estimation of Blood Glucose from PPG Signal Using Convolutional Neural Network</a>
+          <span class="a">S. Hossain, <b>B. Debnath</b>, S. Biswas, M. J. Al-Hossain, A. Anika, S. K. Zaman Navid</span>
+          <span class="v"><span class="kind">Conference</span>IEEE BECITHCON, Dhaka, Bangladesh, pp. 53–58</span></div></li>
+      </ol>
+
+      <p class="subhead">Talks</p>
+      <ul class="talks">
+        <li><strong>Design and Optimization of UAV Swarm-Based Phased Arrays for Near-Isotropic Full Scan Range</strong><span class="meta">Invited talk, ECE Graduate Seminar, Mississippi State University, Fall 2024</span></li>
+        <li><strong>Experimental Demonstration of Flying UAV Swarm-Based Reconfigurable Yagi–Uda Antennas</strong><span class="meta">Mississippi State Graduate Research Symposium, Fall 2024</span></li>
+        <li><strong>Optimized Phased Array Beamforming System of Planar Aperiodic Rotated Dipole Antenna Array Using Genetic Algorithm</strong><span class="meta">Mississippi State Graduate Research Symposium, Fall 2023</span></li>
+        <li><strong>Interference Mitigation and Side Lobe Level Reduction with UAV Swarm-Based Phased-Array Isotropic Beamforming System</strong><span class="meta">ECE Graduate Research Symposium, Fall 2022</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="wrap head">
+    <h2>Awards</h2>
+    <div>
+      <ul class="awards">
+        <li><strong>Outstanding Hall of Fame Student</strong><span>Bagley College of Engineering, Mississippi State University, 2026</span></li>
+        <li><strong>ECE Best Graduate Researcher</strong><span>Mississippi State University, 2026</span></li>
+        <li><strong>Bagley College of Engineering Bridge Funding</strong><span>Mississippi State University, 2026</span></li>
+        <li><strong>Graduate Ambassador</strong><span>Bagley College of Engineering, Mississippi State University</span></li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap head">
+    <h2>Teaching</h2>
+    <div>
+      <p class="prose" style="margin-top:0">Teaching interests: electromagnetics, RF and microwave engineering, antennas, signals and systems, circuits, electronics, digital devices, microprocessors, and VLSI.</p>
+      <ul class="tl">
+        <li><span class="d">Jan 2024 – May 2024</span><div><strong>Graduate Teaching Assistant</strong><span class="o">ECE 4333 RF and Microwave Engineering; ECE 4313/6313 Antennas. Lectured in the instructor's absence.</span></div></li>
+        <li><span class="d">Jan 2022 – Dec 2022</span><div><strong>Graduate Teaching Assistant</strong><span class="o">ECE 3443 Signals and Systems; ECE 4323 Circuits I. Mentored undergraduates, lectured, wrote and graded assignments and quizzes.</span></div></li>
+        <li><span class="d">Jan 2022</span><div><strong>Graduate Teaching Assistant certification, level 2</strong><span class="o">Mississippi State University</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="mentorship">
+  <div class="wrap head">
+    <h2>Mentorship</h2>
+    <div>
+      <p class="prose" style="margin-top:0">Bidya has mentored undergraduate and high school students on hands-on projects in her lab, from RF connector design to autonomous swarm flight.</p>
+      <div class="cols">
+        <div>
+          <h3>Undergraduate researchers</h3>
+          <ul class="tl">
+            <li><span class="d">Ranjan Subedi<br><small>Junior, ECE</small></span><div class="o">Automated data acquisition and repeatable RF characterization</div></li>
+            <li><span class="d">Brooke E. Molen<br><small>Senior, ECE</small></span><div class="o">Snap-fit magnetic RF connector design</div></li>
+            <li><span class="d">Prashant Neupane<br><small>Junior, ECE</small></span><div class="o">Autonomous UAV swarm for reconfigurable antennas</div></li>
+            <li><span class="d">Oshiv Yuvraj<br><small>Senior, ECE</small></span><div class="o">Formation control and synchronization in UAV swarms</div></li>
+            <li><span class="d">Prabin Budhathoki<br><small>Senior, ECE</small></span><div class="o">UAV swarm-based reflector antenna</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Research programs</h3>
+          <ul class="tl">
+            <li><span class="d">Jun – Jul 2025</span><div><strong>REU mentor, iEDGE</strong><span class="o">John Modl (undergraduate senior): experimental demonstration of mid-flight UAV docking</span></div></li>
+            <li><span class="d">Jan – May 2024</span><div><strong>Mentor, MSMS Research Program</strong><span class="o">Racquel Ramirez (high school senior): UAV swarm-based Yagi–Uda antenna</span></div></li>
+          </ul>
+          <h3 style="margin-top:28px">Outreach</h3>
+          <ul class="tl">
+            <li><span class="d">Feb 2025</span><div><strong>Judge</strong><span class="o">Region V Mississippi Science and Engineering Fair (K–12)</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap head">
+    <h2>Experience</h2>
+    <div>
+      <ul class="tl">
+        <li><span class="d">May 2024 – present</span><div><strong>Graduate Student Researcher</strong><span class="o">Department of Wildlife, Fisheries and Aquaculture, Mississippi State University</span></div></li>
+        <li><span class="d">Jan 2022 – May 2024</span><div><strong>Graduate Research Assistant</strong><span class="o">Department of Electrical and Computer Engineering, Mississippi State University</span></div></li>
+        <li><span class="d">Jan 2021 – Jul 2021</span><div><strong>Assistant Engineer, Research and Development</strong><span class="o">Energypac Engineering Ltd., Dhaka, Bangladesh</span>
+          <ul><li>Designed custom cast-resin transformers to client voltage, power, protection, cost, and space requirements.</li><li>Prepared design reports, bills of materials, and validation data for prototype testing.</li></ul></div></li>
+        <li><span class="d">Oct 2020 – Dec 2020</span><div><strong>Web Designer</strong><span class="o">NextGen Digitech, Dhaka, Bangladesh</span></div></li>
+      </ul>
+      <h3 style="font-size:1.1rem; font-weight:600; margin:36px 0 8px">Leadership</h3>
+      <ul class="tl">
+        <li><span class="d">Jan – May 2023</span><div><strong>Treasurer</strong><span class="o">Bangladesh Association of Mississippi State University</span></div></li>
+        <li><span class="d">Aug 2017 – Jul 2019</span><div><strong>Vice Chair</strong><span class="o">IEEE Women in Engineering, BUET Student Branch</span></div></li>
+        <li><span class="d">Aug 2017 – Jul 2019</span><div><strong>Head, Women Wing</strong><span class="o">BUET Career Club</span></div></li>
+        <li><span class="d">Jan 2019</span><div><strong>Head Organizer</strong><span class="o">EEE Day Job Seminar and campus recruitment, BUET</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap head">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div><h3>Email</h3><p><a href="mailto:bidyaeee@gmail.com">bidyaeee@gmail.com</a></p></div>
+      <div><h3>Office</h3><p>Department of Electrical and Computer Engineering<br>Mississippi State University<br>406 Hardy Rd, Mississippi State, MS 39762</p></div>
+      <div><h3>Elsewhere</h3><p><a href="https://scholar.google.com/citations?user=rjhWCs0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><br><a href="https://www.linkedin.com/in/bidya-debnath124/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Bidya Debnath</span>
+    <button class="theme" type="button" id="theme">Switch theme</button>
+  </div>
+</footer>
+
+<script>
+// Hero slideshow: a 57-drone, three-layer UAV swarm phased array.
+// Slide 1 is the 3D radiation pattern; slides 2-4 show applications.
+// Every beam is computed from the array factor of the same 3D geometry.
+(function(){
+  const cv = document.getElementById('swarm'), s = cv.getContext('2d');
+  const W = cv.width, H = cv.height, OFF = 100, G = 420;
+  const titleEl = document.getElementById('slide-title'), textEl = document.getElementById('slide-text');
+  const statEl = document.getElementById('slide-stat'), dots = [...document.querySelectorAll('.slide-dots span')];
+  const D = Math.PI/180, TP = 2*Math.PI, DR = 30;
+  let INK, MUTED, GRID, BEAM, SIGNAL, ALERT;
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function colors(){ INK=css('--ink'); MUTED=css('--muted'); GRID=css('--grid'); BEAM=css('--beam'); SIGNAL=css('--signal'); ALERT=css('--alert'); }
+  colors();
+  window.__repaintPattern = colors;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
+
+  // Three stacked hexagonal layers of 19 drones (half-wavelength spacing, 0.3 wavelength between layers).
+  // Positions are in wavelengths; all elements are uniformly weighted.
+  function hex(z){ const a = [];
+    for (let q = -2; q <= 2; q++) for (let r = -2; r <= 2; r++) if (Math.abs(q+r) <= 2) a.push([.5*(q + r/2), .5*r*Math.sqrt(3)/2, z, 1]);
+    return a; }
+  const EL = [...hex(-.3), ...hex(0), ...hex(.3)];
+  const WSUM = EL.length;
+  function gain(u,v,w,u0,v0,w0){ let re=0, im=0;
+    for (const e of EL){ const p = TP*(e[0]*(u-u0) + e[1]*(v-v0) + e[2]*(w-w0)); re += e[3]*Math.cos(p); im += e[3]*Math.sin(p); }
+    return Math.max(1e-4, Math.hypot(re,im)/WSUM); }
+
+  const SLIDES = [
+    {t:'3D beam pattern', d:'Fifty-seven drones in three layers form one antenna. Its main beam and sidelobes can be steered across the full sphere.', len:13000},
+    {t:'Docked and powered', d:'Drones dock into one rigid array with a wired RF path, then draw DC power from a ground tether or a battery supply UAV.', len:14000},
+    {t:'Satellite tracking', d:'The swarm follows a satellite from horizon to horizon by steering its beam electronically, while the drones hold still.', len:12000},
+    {t:'Radar surveillance', d:'The beam scans the sky, and echoes reveal aircraft and drones.', len:12000},
+    {t:'Disaster-area cell tower', d:'Where a tower has fallen, the swarm hovers as a temporary cell site and steers coverage to survivors.', len:13000}
+  ];
+
+  // ---------- slide 1: 3D pattern ----------
+  const stops = [[24,95,165],[29,158,117],[239,159,39],[226,75,74]];
+  function cmap(f){ f = Math.max(0,Math.min(1,f))*3; const i = Math.min(2,Math.floor(f)), u = f-i, a = stops[i], b = stops[i+1];
+    return [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u]; }
+  const TS = 3, PS = 5, NT = 180/TS + 1, NP = 360/PS, R = 215, cx = W/2, cy = H/2 + 6;
+  let camAz = -35*D; const camEl = 18*D;
+  function P(x,y,z){ const ca=Math.cos(camAz), sa=Math.sin(camAz), ce=Math.cos(camEl), se=Math.sin(camEl), X=x*ca-y*sa, Y=x*sa+y*ca;
+    return [cx+X, cy-(Y*se+z*ce), Y*ce-z*se]; }
+  function drone3(x,y,t){ const sp = Math.abs(Math.sin(t*.05+x))*.7+.3;
+    s.fillStyle = INK; s.beginPath(); s.ellipse(x,y,9,4,0,0,TP); s.fill();
+    s.strokeStyle = INK; s.lineWidth = 2; s.beginPath(); s.moveTo(x-13,y-1); s.lineTo(x+13,y-1); s.stroke();
+    s.strokeStyle = MUTED; s.lineWidth = 1.2; [-1,1].forEach(o => { s.beginPath(); s.ellipse(x+o*13,y-4,6.5*sp,2,0,0,TP); s.stroke(); }); }
+  function pattern3D(t){
+    const th0 = 90 + 72*Math.sin(t*.0006), ph0 = (30 + t*.02) % 360; camAz = -35*D + t*.00008;
+    const u0 = Math.sin(th0*D)*Math.cos(ph0*D), v0 = Math.sin(th0*D)*Math.sin(ph0*D), w0 = Math.cos(th0*D);
+    s.strokeStyle = GRID; s.lineWidth = 1.2; s.setLineDash([5,6]); s.beginPath();
+    for (let b = 0; b <= 72; b++){ const F=b*5*D, p=P(R*Math.cos(F), R*Math.sin(F), 0); b ? s.lineTo(p[0],p[1]) : s.moveTo(p[0],p[1]); } s.stroke();
+    const zt = P(0,0,R*1.1), zb = P(0,0,-R*1.1); s.beginPath(); s.moveTo(zb[0],zb[1]); s.lineTo(zt[0],zt[1]); s.stroke(); s.setLineDash([]);
+    label('Zenith', zt[0], zt[1]-10, MUTED); label('Nadir', zb[0], zb[1]+28, MUTED); label('Horizon', P(R,0,0)[0] + 8, P(R,0,0)[1] + 6, MUTED, 'left');
+    const pts = new Array(NT*NP), db = new Float32Array(NT*NP);
+    for (let a = 0; a < NT; a++){ const T=a*TS*D, sn=Math.sin(T), w=Math.cos(T);
+      for (let b = 0; b < NP; b++){ const F=b*PS*D, u=sn*Math.cos(F), v=sn*Math.sin(F), d=Math.max(-DR, 20*Math.log10(gain(u,v,w,u0,v0,w0))), r=(d+DR)/DR*R;
+        db[a*NP+b] = d; pts[a*NP+b] = P(r*u, r*v, r*w); } }
+    const q = [];
+    for (let a = 0; a < NT-1; a++) for (let b = 0; b < NP; b++){ const b2=(b+1)%NP, i1=a*NP+b, i2=a*NP+b2, i3=(a+1)*NP+b2, i4=(a+1)*NP+b, m=(db[i1]+db[i2]+db[i3]+db[i4])/4;
+      if (m <= -DR+.5) continue; q.push([(pts[i1][2]+pts[i2][2]+pts[i3][2]+pts[i4][2])/4, i1,i2,i3,i4, m]); }
+    q.sort((x,y) => y[0]-x[0]);
+    for (const f of q){ const c = cmap((f[5]+DR)/DR), sh = .78 + .22*Math.max(-1, Math.min(1, -f[0]/R));
+      s.fillStyle = s.strokeStyle = 'rgb('+(c[0]*sh|0)+','+(c[1]*sh|0)+','+(c[2]*sh|0)+')'; s.lineWidth = .6;
+      s.beginPath(); s.moveTo(pts[f[1]][0],pts[f[1]][1]); s.lineTo(pts[f[2]][0],pts[f[2]][1]); s.lineTo(pts[f[3]][0],pts[f[3]][1]); s.lineTo(pts[f[4]][0],pts[f[4]][1]); s.closePath(); s.fill(); s.stroke(); }
+    EL.map(e => P(e[0]*78, e[1]*78, e[2]*110)).sort((a,b) => b[2]-a[2]).forEach(p => drone3(p[0], p[1], t));
+    const mt = P(u0*R*1.08, v0*R*1.08, w0*R*1.08);
+    label('Main beam', mt[0] + (mt[0]<cx ? -10 : 10), mt[1], INK, mt[0]<cx ? 'right' : 'left', 500);
+    // legend
+    const lx = W-250, ly = H-34; const grd = s.createLinearGradient(lx,0,lx+150,0);
+    stops.forEach((c,i) => grd.addColorStop(i/3, 'rgb('+c.join(',')+')'));
+    s.fillStyle = grd; s.fillRect(lx, ly, 150, 10); label('−30', lx-8, ly+10, MUTED, 'right'); label('0 dB', lx+158, ly+10, MUTED, 'left');
+    return 'Beam '+Math.round(th0)+'° from zenith';
+  }
+
+  // ---------- scene helpers (side view) ----------
+  function ln(x1,y1,x2,y2,c,w){ s.strokeStyle=c; s.lineWidth=w||1.5; s.beginPath(); s.moveTo(x1,y1); s.lineTo(x2,y2); s.stroke(); }
+  function label(t,x,y,c,al,wt){ s.font=(wt||400)+' 22px "Source Sans 3", system-ui, sans-serif'; s.fillStyle=c||MUTED; s.textAlign=al||'center'; s.fillText(t,x,y); }
+  function drone(x,y,z,t,fade){ s.globalAlpha=fade; const sp=Math.abs(Math.sin(t*.05+x))*.8+.2; ln(x-15*z,y,x+15*z,y,INK,2.2*z);
+    [-15,15].forEach(o => { ln(x+o*z,y,x+o*z,y-5*z,INK,1.6*z); s.strokeStyle=MUTED; s.lineWidth=1.3; s.beginPath(); s.ellipse(x+o*z,y-6*z,11*z*sp,2*z,0,0,TP); s.stroke(); });
+    s.fillStyle=INK; s.beginPath(); s.roundRect(x-8*z,y-4*z,16*z,8*z,2*z); s.fill();
+    ln(x-6*z,y+4*z,x-9*z,y+10*z,INK,1.4*z); ln(x+6*z,y+4*z,x+9*z,y+10*z,INK,1.4*z); s.globalAlpha=1; }
+  // rods between neighboring drones: same layer at half-wavelength spacing, and straight up between layers
+  const RODS = []; for (let i=0;i<EL.length;i++) for (let j=i+1;j<EL.length;j++){ const a=EL[i], b=EL[j], dz=Math.abs(a[2]-b[2]), dxy=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    if ((dz<.01 && Math.abs(dxy-.5)<.02) || (Math.abs(dz-.3)<.01 && dxy<.01)) RODS.push([i,j]); }
+  const POWER = '#3B7DD8';
+  function swarm(x,y,t,spread,rods){ spread=spread||1; rods=rods!==false; const S=92, z=.48, bob=Math.sin(t*.003)*1.2;
+    const P = EL.map(e => [x+(e[0]*spread+e[1]*.45*spread)*S, y-(e[2]-e[1]*.25)*S*1.6 + bob + (spread>1.01?Math.sin(t*.003+e[0]*5+e[1]*3)*4:0), e[1]]);
+    if (rods){ s.globalAlpha=.5; s.strokeStyle=MUTED; s.lineWidth=1.3; s.beginPath(); RODS.forEach(([i,j])=>{ s.moveTo(P[i][0],P[i][1]+6); s.lineTo(P[j][0],P[j][1]+6); }); s.stroke(); s.globalAlpha=1; }
+    P.slice().sort((a,b) => b[2]-a[2]).forEach(p => drone(p[0], p[1], z, t, p[2] > .1 ? .55 : 1)); }
+  function cable(x1,y1,x2,y2,t,cx,cy){ cx=cx??(x1+x2)/2; cy=cy??(y1+y2)/2; s.strokeStyle=POWER; s.lineWidth=2; s.setLineDash([6,4]); s.beginPath(); s.moveTo(x1,y1); s.quadraticCurveTo(cx,cy,x2,y2); s.stroke(); s.setLineDash([]);
+    for (let k=0;k<4;k++){ const p=((t*.0008)+k/4)%1, x=(1-p)*(1-p)*x1+2*(1-p)*p*cx+p*p*x2, y=(1-p)*(1-p)*y1+2*(1-p)*p*cy+p*p*y2; s.fillStyle=POWER; s.beginPath(); s.arc(x,y,3.4,0,TP); s.fill(); } }
+  function groundPower(x,lbl){ s.fillStyle=POWER; s.fillRect(x-26,G-22,52,22); s.fillStyle='#FFFFFF'; s.font='600 15px "Source Sans 3", system-ui, sans-serif'; s.textAlign='center'; s.fillText('DC',x,G-6); if (lbl) label(lbl,x,G+44,POWER); }
+  function supplyUAV(x,y,t,lbl){ drone(x,y,.75,t,1); s.strokeStyle=POWER; s.lineWidth=1.5; s.strokeRect(x-13,y+12,26,11); s.fillStyle=POWER; s.fillRect(x-11,y+14,18,7); if (lbl) label(lbl,x,y+48,POWER); }
+  function beam(ox,oy,ta,len,t){ const u0=Math.cos(ta), w0=-Math.sin(ta); s.beginPath();
+    for (let a = 0; a <= 360; a++){ const g=a*D, u=Math.cos(g), w=-Math.sin(g), d=Math.max(-DR, 20*Math.log10(gain(u,0,w,u0,0,w0))), r=(d+DR)/DR*len; s.lineTo(ox+r*u, oy+r*Math.sin(g)); }
+    s.closePath(); s.globalAlpha=.18; s.fillStyle=BEAM; s.fill(); s.globalAlpha=.95; s.strokeStyle=BEAM; s.lineWidth=1.6; s.stroke();
+    const hw=11*D; for (let j = 0; j < 3; j++){ const p=((t*.0007)+j/3)%1; s.globalAlpha=(1-p)*.9; s.lineWidth=2.2; s.beginPath(); s.arc(ox,oy,p*len*.85,ta-hw*.6,ta+hw*.6); s.stroke(); }
+    s.globalAlpha=1; }
+  function ground(){ ln(0,G,W,G,MUTED,1.5); s.strokeStyle=GRID; s.lineWidth=1; for (let x = 6; x < W; x += 16){ s.beginPath(); s.moveTo(x,G+2); s.lineTo(x-10,G+14); s.stroke(); } }
+  function sat(x,y){ s.save(); s.translate(x,y); s.rotate(-.3); s.fillStyle=INK; s.fillRect(-7,-7,14,14); s.strokeStyle=INK; s.lineWidth=1.5;
+    [-1,1].forEach(d => { s.strokeRect(d>0?11:-35,-6,24,12); ln(d*7,0,d*11,0,INK,1.5); }); s.restore(); }
+  function plane(x,y,dir,z){ s.save(); s.translate(x,y); s.scale(dir*z,z); s.fillStyle=INK; s.beginPath(); s.moveTo(22,0); s.lineTo(-18,-3); s.lineTo(-22,-10); s.lineTo(-26,-10); s.lineTo(-22,2); s.lineTo(18,3); s.closePath(); s.fill();
+    s.beginPath(); s.moveTo(4,0); s.lineTo(-8,12); s.lineTo(-12,12); s.lineTo(-4,0); s.fill(); s.restore(); }
+  function person(x,y,on){ s.strokeStyle=INK; s.lineWidth=2; s.beginPath(); s.arc(x,y-30,5,0,TP); s.stroke(); ln(x,y-25,x,y-10,INK,2); ln(x,y-10,x-5,y,INK,2); ln(x,y-10,x+5,y,INK,2); ln(x,y-21,x+7,y-27,INK,2);
+    s.fillStyle=on?SIGNAL:ALERT; s.fillRect(x+6,y-34,4,7); if (on){ for (let i = 0; i < 3; i++) s.fillRect(x+13+i*4,y-31-i*3,3,3+i*3); } else label('×',x+18,y-29,ALERT); }
+  function building(x,w,h,rot){ s.save(); s.translate(x,G); s.rotate(rot); s.strokeStyle=MUTED; s.lineWidth=1.6; s.strokeRect(0,-h,w,h);
+    for (let yy = -h+10; yy < -10; yy += 18) for (let xx = 8; xx < w-8; xx += 16) s.strokeRect(xx,yy,6,8); s.restore(); }
+  function tower(x){ s.save(); s.translate(x,G); s.rotate(.35); ln(-14,0,-4,-110,MUTED,2); ln(14,0,4,-110,MUTED,2);
+    for (let h = -15; h > -110; h -= 22) ln(-14+(-h/110)*10,h,14-(-h/110)*10,h-18,MUTED,1); s.restore();
+    s.save(); s.translate(x+60,G-4); s.rotate(1.3); ln(-4,0,-2,-50,MUTED,2); ln(4,0,2,-50,MUTED,2); s.restore(); }
+
+  const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+  function connected(t){ const ox=450, oy=250, dock=ease(Math.min(1,t/3000)), docked=t>=3000; ground();
+    const opt=docked?Math.floor((t-3000)/5500)%2:0, sx=ox+300, sy=oy+70;
+    if (docked) beam(ox,oy-30,-Math.PI/2+Math.sin((t-3000)*.0009)*55*D,220,t);
+    s.globalAlpha=docked&&opt===0?1:.3; groundPower(ox-250,'Ground tether'); s.globalAlpha=1;
+    s.globalAlpha=docked&&opt===1?1:.3; supplyUAV(sx,sy,t,'Battery supply UAV'); s.globalAlpha=1;
+    if (docked){ if (opt===0){ cable(ox-250,G-22,ox-250,oy+80,t,ox-250,(G+oy)/2); cable(ox-250,oy+74,ox-120,oy+52,t,ox-190,oy+50); drone(ox-250,oy+70,.75,t,1); label('Tethered UAV',ox-250,oy+44,POWER); }
+      else cable(sx-12,sy-6,ox+120,oy+40,t,sx-60,oy+30); }
+    swarm(ox,oy,t,1+.9*(1-dock),docked);
+    return !docked ? 'Docking' : (opt===0?'Ground-tether power':'Supply-UAV power'); }
+  function satellite(t){ const p=Math.min(1,t/12000), ox=450, oy=320; ground();
+    s.setLineDash([5,7]); s.strokeStyle=GRID; s.lineWidth=1.3; s.beginPath(); s.arc(450,G,380,Math.PI,0); s.stroke(); s.setLineDash([]);
+    label('Horizon',70,G-12,MUTED,'left'); label('Horizon',830,G-12,MUTED,'right');
+    const a=Math.PI*(1.03+p*.94), sx=450+380*Math.cos(a), sy=G+380*Math.sin(a);
+    groundPower(ox+230); cable(ox+230,G-22,ox+60,oy+44,t,ox+230,oy+60); beam(ox,oy,Math.atan2(sy-oy,sx-ox),Math.hypot(sx-ox,sy-oy)-14,t); swarm(ox,oy,t); sat(sx,sy); label('Satellite',sx,sy-24,INK);
+    return 'Elevation '+Math.max(0,Math.round(Math.atan2(oy-sy,Math.abs(sx-ox))/D))+'°, '+(sx<ox?'rising':'setting'); }
+  let det = [];
+  function radar(t){ const ox=330, oy=320, sw=-Math.PI/2+Math.sin(t*.0011)*75*D; ground();
+    const tg=[{x:900-((t*.06)%1100),y:110,d:-1,z:1,n:'Aircraft'},{x:-100+((t*.045)%1100),y:210,d:1,z:.6,n:'Drone'}];
+    tg.forEach((g,i) => { const a=Math.atan2(g.y-oy,g.x-ox); if (Math.abs(a-sw)<3*D && g.x>0 && g.x<W) det[i]={t,x:g.x,y:g.y,r:Math.hypot(g.x-ox,g.y-oy)}; });
+    beam(ox,oy,sw,300,t);
+    det.forEach((d,i) => { if (!d) return; const age=t-d.t; if (age>2200 || age<0) return; s.globalAlpha=1-age/2200; s.strokeStyle=SIGNAL; s.lineWidth=2; const ba=Math.atan2(oy-d.y,ox-d.x);
+      for (let j = 0; j < 3; j++){ const rr=((age*.25)+j*30)%120; s.beginPath(); s.arc(d.x,d.y,rr,ba-.3,ba+.3); s.stroke(); }
+      s.strokeRect(d.x-34,d.y-22,68,40); label(tg[i].n+', '+(d.r/100).toFixed(1)+' km',d.x,d.y-30,SIGNAL); s.globalAlpha=1; });
+    groundPower(ox-200); cable(ox-200,G-22,ox-60,oy+44,t,ox-200,oy+60); tg.forEach(g => { if (g.x>-40 && g.x<940) plane(g.x,g.y,g.d,g.z); }); swarm(ox,oy,t);
+    return 'Scanning ±75°'; }
+  function disaster(t){ const sx=560, sy=150; ground(); tower(110); building(220,70,90,-.08); building(330,60,60,.12); building(770,80,110,0); label('Tower down',140,G+44,ALERT);
+    const us=[[300,G-20],[460,G-20],[650,G-20],[840,G-20]], k=Math.floor((t-800)/2200);
+    s.setLineDash([3,6]); ln(sx+70,sy-50,880,40,GRID,1.3); s.setLineDash([]); label('Backhaul link',875,30,MUTED,'right');
+    if (t>800){ if (k<us.length){ const u=us[Math.max(0,k)]; beam(sx,sy,Math.atan2(u[1]-sy,u[0]-sx),Math.hypot(u[0]-sx,u[1]-sy),t); }
+      else beam(sx,sy,Math.PI/2+Math.sin(t*.0009)*50*D,260,t); }
+    us.forEach((u,i) => person(u[0],G,k>=i)); supplyUAV(sx-250,sy+20,t,'Supply UAV'); cable(sx-238,sy+14,sx-110,sy+20,t,sx-170,sy+40); swarm(sx,sy,t);
+    return 'Connected groups: '+Math.max(0,Math.min(us.length,k+1))+' of '+us.length; }
+
+  // ---------- slideshow loop ----------
+  const scenes = [pattern3D, connected, satellite, radar, disaster];
+  let idx = 0, t = 0, last = performance.now(), visible = true;
+  function show(i){ idx = i; t = 0; det = [];
+    titleEl.textContent = SLIDES[i].t; textEl.textContent = SLIDES[i].d; dots.forEach((d,j) => d.classList.toggle('on', j===i)); }
+  function render(){ s.clearRect(0,0,W,H); s.save(); if (idx>0) s.translate(0,OFF); const st = scenes[idx](t); s.restore(); statEl.textContent = st; }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(cv);
+  show(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){
+    t = 4000; render();
+    setInterval(() => { show((idx+1)%SLIDES.length); t = 4000; render(); }, 9000);
+  } else {
+    (function loop(now){ const dt = Math.min(100, now-last); last = now;
+      if (visible && !document.hidden){ t += dt; if (t > SLIDES[idx].len) show((idx+1)%SLIDES.length); render(); }
+      requestAnimationFrame(loop); })(last);
+  }
+})();
+
+// Project concept animations. Each <canvas data-concept="name"> gets a looping animation.
+// Patterns are computed from simple array-factor models so the beams behave realistically.
+(function(){
+  const D = Math.PI/180, TP = 2*Math.PI;
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  let C = {};
+  function colors(){ C = {ink:css('--ink'), muted:css('--muted'), grid:css('--grid'), beam:css('--beam'), sig:css('--signal'), alert:css('--alert'), paper:css('--paper')}; }
+  colors();
+  const prevRepaint = window.__repaintPattern;
+  window.__repaintPattern = () => { prevRepaint && prevRepaint(); colors(); };
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
+
+
+  // Each concept has its own look; these palettes are fixed so each scene keeps its character in light and dark mode.
+  const THEMES = {
+    docking: { // clean figure style
+      ink:'#1F2A37', muted:'#5B6675', grid:'#C9D1DC', beam:'#E8A33D', sig:'#4F9A4A', alert:'#C8553D',
+      bg(s,W,H){ s.fillStyle='#FFFFFF'; s.fillRect(0,0,W,H); }
+    },
+    yagi: { // dawn sky over fields
+      ink:'#1E2B3A', muted:'#4C5E70', grid:'rgba(30,43,58,.25)', beam:'#D9482B', sig:'#1F6F4F', alert:'#B23A2E',
+      radial:['rgba(240,110,60,.55)','rgba(250,190,90,.08)'], groundFill:'#7FA35E', groundLine:'#5E7F42',
+      groundDeco(s,y,w){ s.fillStyle='#6D9150'; for (let x=0;x<w;x+=46){ s.beginPath(); s.ellipse(x+20,y+18,26,6,0,0,Math.PI*2); s.fill(); } },
+      bg(s,W,H){ const g=s.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FBD9B4'); g.addColorStop(.55,'#F6E9D6'); g.addColorStop(1,'#D6E9F2'); s.fillStyle=g; s.fillRect(0,0,W,H);
+        s.fillStyle='rgba(255,236,200,.9)'; s.beginPath(); s.arc(W*.52,H-58,40,0,Math.PI*2); s.fill(); }
+    },
+    tracking: { ink:'#1F2A37', muted:'#5B6675', grid:'#C9D1DC', beam:'#E8A33D', sig:'#1D9E75', alert:'#C8553D', bg(s,W,H){ s.fillStyle='#FFFFFF'; s.fillRect(0,0,W,H); } },
+    isotropic: { // plain white figure
+      ink:'#1F2A37', muted:'#5B6675', grid:'#C9D1DC', beam:'#E8A33D', sig:'#1D9E75', alert:'#C8553D',
+      bg(s,W,H){ s.fillStyle='#FFFFFF'; s.fillRect(0,0,W,H); }
+    },
+    bees: { // meadow and chart paper
+      ink:'#3B2F1E', muted:'#7A6A4F', grid:'#CDBE95', beam:'#E39B12', sig:'#2F7D4E', alert:'#C0502E',
+      groundFill:'#9DBF72', groundLine:'#7EA055',
+      groundDeco(s,y,w){ const cols=['#F4D35E','#EE964B','#F7F7F2','#C77DFF']; for (let i=0;i<34;i++){ const x=(i*67)%w+8, yy=y+7+(i*13)%20; s.fillStyle=cols[i%4]; s.beginPath(); s.arc(x,yy,3.2,0,Math.PI*2); s.fill(); } },
+      bg(s,W,H){ const g=s.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FFF6DE'); g.addColorStop(1,'#FCEFD0'); s.fillStyle=g; s.fillRect(0,0,W,H); },
+      strip:'#FFFDF6', stripGrid:'rgba(200,80,60,.18)'
+    },
+    fmcw: { // night road and radar display
+      ink:'#E7EBF5', muted:'#8A92A8', grid:'#353B4E', beam:'#FF5FA2', sig:'#3DE3F0', alert:'#FFB020', fillA:.12,
+      groundFill:'#262A35', groundLine:'#3A4052',
+      groundDeco(s,y,w){ s.fillStyle='#E9E3B4'; for (let x=10;x<w;x+=70) s.fillRect(x,y+6,36,3); },
+      bg(s,W,H){ const g=s.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0C0F1A'); g.addColorStop(1,'#1A1E2B'); s.fillStyle=g; s.fillRect(0,0,W,H);
+        s.fillStyle='rgba(255,255,255,.55)'; for (let i=0;i<40;i++){ s.fillRect((i*137)%W,(i*53)%(H*.45),1.5,1.5); } },
+      viridis:true
+    }
+  };
+
+  // ---------- drawing helpers ----------
+  function H(s){
+    return {
+      s,
+      ln(x1,y1,x2,y2,c,w){ s.strokeStyle=c; s.lineWidth=w||1.5; s.beginPath(); s.moveTo(x1,y1); s.lineTo(x2,y2); s.stroke(); },
+      txt(t,x,y,c,al,wt,sz){ s.font=(wt||400)+' '+(sz||17)+'px '+(C.font||'"Source Sans 3", system-ui, sans-serif'); s.fillStyle=c||C.muted; s.textAlign=al||'left'; s.fillText(t,x,y); },
+      drone(x,y,z,t,o){ o=o||{}; const sp=Math.abs(Math.sin(t*.05+x))*.8+.2, body=o.body||C.ink;
+        s.globalAlpha = o.alpha ?? 1;
+        this.ln(x-15*z,y,x+15*z,y,body,2.2*z);
+        [-15,15].forEach(k => { this.ln(x+k*z,y,x+k*z,y-5*z,body,1.6*z); s.strokeStyle=C.muted; s.lineWidth=1.2; s.beginPath(); s.ellipse(x+k*z,y-6*z,11*z*sp,2*z,0,0,TP); s.stroke(); });
+        s.fillStyle=body; s.beginPath(); s.roundRect(x-8*z,y-4*z,16*z,8*z,2*z); s.fill();
+        this.ln(x-6*z,y+4*z,x-9*z,y+10*z,body,1.4*z); this.ln(x+6*z,y+4*z,x+9*z,y+10*z,body,1.4*z);
+        if (o.antenna) this.ln(x,y+4*z,x,y+16*z,o.antenna,2.4*z);
+        s.globalAlpha=1; },
+      // polar pattern: fn(angle from the reference direction, radians) -> dB; drawn around (ox,oy)
+      polar(ox,oy,len,ref,fn,range,dr,alpha){ dr=dr||30; alpha=alpha??1; s.beginPath();
+        for (let a=-range; a<=range+1e-6; a+=1){ const d=Math.max(-dr,fn(a*D)), r=(d+dr)/dr*len, g=ref+a*D; s.lineTo(ox+r*Math.cos(g), oy+r*Math.sin(g)); }
+        if (range<180) s.lineTo(ox,oy);
+        s.closePath();
+        if (C.radial){ const gr=s.createRadialGradient(ox,oy,0,ox,oy,len); gr.addColorStop(0,C.radial[0]); gr.addColorStop(1,C.radial[1]); s.globalAlpha=alpha; s.fillStyle=gr; s.fill(); }
+        else { s.globalAlpha=(C.fillA??.18)*alpha; s.fillStyle=C.beam; s.fill(); }
+        s.globalAlpha=.95*alpha; s.strokeStyle=C.beam; s.lineWidth=C.lineW||1.8; s.stroke(); s.globalAlpha=1; },
+      polarGrid(ox,oy,len,ref,range){ s.strokeStyle=C.grid; s.lineWidth=1; s.setLineDash([4,5]);
+        [1,2/3,1/3].forEach(f => { s.beginPath(); s.arc(ox,oy,len*f,ref-range*D,ref+range*D); s.stroke(); }); s.setLineDash([]); },
+      ground(y,w){ if (C.groundFill){ s.fillStyle=C.groundFill; s.fillRect(0,y,w,400); if (C.groundDeco) C.groundDeco(s,y,w); this.ln(0,y,w,y,C.groundLine||C.muted,1.5); return; } this.ln(0,y,w,y,C.muted,1.5); s.strokeStyle=C.grid; s.lineWidth=1; for (let x=6; x<w; x+=16){ s.beginPath(); s.moveTo(x,y+2); s.lineTo(x-10,y+14); s.stroke(); } },
+      chip(t,x,y,c){ s.font='600 15px '+(C.font||'"Source Sans 3", system-ui, sans-serif'); const w=s.measureText(t).width+16; s.fillStyle=c; s.globalAlpha=.14; s.beginPath(); s.roundRect(x,y-17,w,24,5); s.fill(); s.globalAlpha=1; s.fillStyle=c; s.textAlign='left'; s.fillText(t,x+8,y); return w; }
+    };
+  }
+  const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+  const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
+  const db = v => 20*Math.log10(Math.max(v,1e-5));
+  // linear array factor; xs in wavelengths, angle from broadside
+  function afLin(xs, th, th0, ph){ let re=0, im=0; for (let i=0;i<xs.length;i++){ const p=TP*xs[i]*(Math.sin(th)-Math.sin(th0)) + (ph?ph[i]:0); re+=Math.cos(p); im+=Math.sin(p); } return Math.hypot(re,im)/xs.length; }
+  // deterministic pseudo-random
+  function rng(seed){ let x=seed; return () => { x=(x*16807)%2147483647; return (x-1)/2147483646; }; }
+
+  // =====================================================================
+  // 2. Physically connected RF/DC array
+  // =====================================================================
+  function panel(s,x,y,w,h,fill,stroke){ s.fillStyle=fill; s.strokeStyle=stroke; s.lineWidth=1.5; s.beginPath(); s.roundRect(x,y,w,h,14); s.fill(); s.stroke(); }
+  function tag(s,t,x,y,bg,fg){ s.font='600 15px "Source Sans 3", system-ui, sans-serif'; const w=s.measureText(t).width+22; s.fillStyle=bg; s.beginPath(); s.roundRect(x-w/2,y-13,w,26,13); s.fill(); s.fillStyle=fg; s.textAlign='center'; s.fillText(t,x,y+5); return w; }
+  function wind(g,x,y,t){ const s=g.s; s.strokeStyle='#8A94A3'; s.lineWidth=1.6; for (let k=0;k<3;k++){ const off=((t*.06)+k*14)%40; s.beginPath(); s.moveTo(x+off-20,y+k*9); s.lineTo(x+off+18,y+k*9); s.stroke(); } g.txt('Wind',x-4,y-10,'#5B6675','left',400,14); }
+  function steerLobe(g,ox,oy,xs,th0,len,col,alpha,ph){ const s=g.s; s.beginPath();
+    for (let a=-90;a<=90;a++){ const th=a*D, d=Math.max(-25,db(afLin(xs,th,th0,ph))), r=(d+25)/25*len; s.lineTo(ox+r*Math.sin(th),oy-r*Math.cos(th)); }
+    s.closePath(); s.globalAlpha=.32*alpha; s.fillStyle=col; s.fill(); s.globalAlpha=.9*alpha; s.strokeStyle=col; s.lineWidth=1.6; s.stroke(); s.globalAlpha=1; }
+  const STEER=[{a:-45,c:'#4F9A4A'},{a:0,c:'#E8A33D'},{a:45,c:'#2F6DB5'}];
+  // Mean broadside gain of a 6 x 6 array vs. frequency for different position errors
+  const PE_F=[.01,.0215,.0464,.1,.215,.464,1,2.15,4.64,10];
+  const PE=[{l:'1 m (GPS)',c:'#C2185B',v:[12.8,12.5,11.4,5.6,1.8,.3,-1,-1.2,-1.3,-1.5]},
+            {l:'10 cm (vision/IMU)',c:'#3A4452',v:[12.8,12.8,12.8,12.8,12.5,11.4,5.8,2.8,-1.2,-.6]},
+            {l:'1 cm (RTK-GNSS)',c:'#C8553D',v:[12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.5,11.4,5.7]},
+            {l:'1 mm (docked)',c:'#2F6DB5',v:[12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8,12.8]}];
+  function posErrChart(g,x,y,w,hh,t){ const s=g.s, X=f=>x+(Math.log10(f)+2)/3*w, Y=v=>y+hh-(v+2)/16*hh;
+    g.txt('Array gain vs. position error',x-26,y-12,'#1F2A37','left',600,15);
+    s.fillStyle='#FFFFFF'; s.fillRect(x,y,w,hh); s.strokeStyle='#C3CAD4'; s.lineWidth=1; s.strokeRect(x,y,w,hh);
+    [0,5,10].forEach(v=>{ s.strokeStyle='#ECEFF3'; s.beginPath(); s.moveTo(x,Y(v)); s.lineTo(x+w,Y(v)); s.stroke(); g.txt(String(v),x-6,Y(v)+4,'#5B6675','right',400,12); });
+    g.txt('dB',x-6,y+10,'#5B6675','right',400,12);
+    [[.01,'10 MHz'],[.1,'100 MHz'],[1,'1 GHz'],[10,'10 GHz']].forEach(([f,l])=>g.txt(l,X(f),y+hh+15,'#5B6675','center',400,12));
+    PE.forEach(c=>{ s.strokeStyle=c.c; s.lineWidth=2; s.beginPath(); c.v.forEach((v,i)=>i?s.lineTo(X(PE_F[i]),Y(v)):s.moveTo(X(PE_F[i]),Y(v))); s.stroke(); });
+    const lf=-2+3*(.5-.5*Math.cos(t*.0005)), fx=x+(lf+2)/3*w; s.strokeStyle='rgba(31,42,55,.35)'; s.setLineDash([3,3]); s.beginPath(); s.moveTo(fx,y); s.lineTo(fx,y+hh); s.stroke(); s.setLineDash([]);
+    PE.forEach(c=>{ let i=0; while (i<PE_F.length-2 && Math.log10(PE_F[i+1])<lf) i++; const a=Math.log10(PE_F[i]), b=Math.log10(PE_F[i+1]), u=clamp((lf-a)/(b-a),0,1), v=c.v[i]+(c.v[i+1]-c.v[i])*u;
+      s.fillStyle=c.c; s.beginPath(); s.arc(fx,Y(v),3.5,0,TP); s.fill(); });
+    PE.forEach((c,i)=>{ const lx=x-26+(i%2)*150, ly=y+hh+38+Math.floor(i/2)*18; s.fillStyle=c.c; s.fillRect(lx,ly-8,14,3); g.txt(c.l,lx+20,ly-3,'#3A4452','left',400,13); });
+    g.txt('Position error in the beam direction, 6 × 6 array (simulated)',x-26,y+hh+80,'#5B6675','left',400,12); }
+  function conceptDocking(g,t,W,Hh){ const s=g.s, cyc=12000, tt=t%cyc;
+    const dock=ease(clamp(tt/2600,0,1)), docked=tt>2600, si=Math.floor(Math.max(0,tt-2600)/3100)%3;
+    // panels
+    const L={x:12,y:14,w:322,h:Hh-28}, R={x:348,y:14,w:W-360,h:Hh-28};
+    panel(s,L.x,L.y,L.w,L.h,'#FAFAFB','#C3CAD4'); panel(s,R.x,R.y,R.w,R.h,'#FAFAFB','#C3CAD4');
+    tag(s,'Free-flying phased array',L.x+L.w/2,L.y+2,'#7B8594','#FFFFFF'); tag(s,'Docked RF/DC phased array',R.x+R.w/2,R.y+2,'#7B8594','#FFFFFF');
+    // ---- left: free-flying swarm
+    const lc=[L.x+165,170], base=[[-110,-6],[-48,22],[12,-14],[70,18],[118,-4],[-8,34]];
+    s.fillStyle='rgba(240,170,140,.22)'; s.beginPath(); s.ellipse(lc[0],lc[1]+14,150,38,0,0,TP); s.fill();
+    const gust=Math.max(0,Math.sin(t*.0009)), pos=base.map((b,i)=>[lc[0]+b[0]+12*Math.sin(t*.0011+i*1.3)+10*gust, lc[1]+b[1]+7*Math.sin(t*.0014+i*2.1)]);
+    const xsL=pos.map(p=>(p[0]-lc[0])/62), phL=pos.map((_,i)=>1.2*Math.sin(t*.0012+i*1.9));
+    steerLobe(g,lc[0],lc[1]-28,xsL,STEER[si].a*D,105,STEER[si].c,.55,phL);
+    pos.forEach(p=>g.drone(p[0],p[1],.68,t));
+    wind(g,L.x+14,lc[1]-6,t);
+    const lb=['Positions drift with every gust','Collision risk in close formation','Wireless phase and time sync','Flight time set by each battery'];
+    lb.forEach((txt,i)=>{ const y=Hh-148+i*25; s.strokeStyle='#C8553D'; s.lineWidth=2.2; s.beginPath(); s.moveTo(L.x+20,y-9); s.lineTo(L.x+30,y+1); s.moveTo(L.x+30,y-9); s.lineTo(L.x+20,y+1); s.stroke(); g.txt(txt,L.x+40,y,'#3A4452','left',400,16); });
+    posErrChart(g,L.x+46,256,L.w-64,96,t);
+    const batt=1-((t%cyc)/cyc)*.8; s.strokeStyle='#5B6675'; s.lineWidth=1.5; s.strokeRect(L.x+20,Hh-44,120,16); s.fillStyle=batt<.35?'#C8553D':'#4F9A4A'; s.fillRect(L.x+22,Hh-42,116*batt,12);
+    g.txt('Onboard battery',L.x+152,Hh-31,'#5B6675','left',400,14);
+    // ---- right: docked array
+    const rc=[R.x+R.w/2+40,165], N=4, sp=70, gap=1+1.1*(1-dock);
+    const px=[...Array(N)].map((_,i)=>rc[0]+(i-(N-1)/2)*sp*gap);
+    s.fillStyle='rgba(240,170,140,.22)'; s.beginPath(); s.ellipse(rc[0],rc[1]+14,200,34,0,0,TP); s.fill();
+    tag(s,'Load UAVs',R.x+R.w-80,rc[1]-62,'#E07B39','#FFFFFF');
+    if (docked){ const xs=[...Array(N)].map((_,i)=>(i-(N-1)/2)*.5); steerLobe(g,rc[0],rc[1]-26+3*Math.sin(t*.0018),xs,STEER[si].a*D,115,STEER[si].c,1);
+      g.txt(STEER[si].a===0?'Beam at 0°':'Beam at '+(STEER[si].a>0?'+':'−')+Math.abs(STEER[si].a)+'°',rc[0]+150,rc[1]-100,STEER[si].c,'left',600,15); }
+    // each UAV carries its own rod half; halves meet at the connectors, and the docked array moves as one rigid body
+    const yo=docked?3*Math.sin(t*.0018):0, py=px.map((x,i)=>rc[1]+(docked?yo:5*Math.sin(t*.002+i*1.7)));
+    for (let i=0;i<N;i++){ g.ln(px[i]-sp/2,py[i]+12,px[i]+sp/2,py[i]+12,'#3A4452',2.5);
+      s.fillStyle='#4F9A4A'; if (i>0) s.fillRect(px[i]-sp/2,py[i]+5,5,14); if (i<N-1) s.fillRect(px[i]+sp/2-5,py[i]+5,5,14); }
+    if (docked){ for (let k=0;k<3;k++){ const p=((t*.0011)+k/3)%1; s.fillStyle='#E07B39'; s.beginPath(); s.arc(px[0]-sp/2+(px[N-1]-px[0]+sp)*p,rc[1]+yo+12,3.4,0,TP); s.fill(); }
+      if (tt<3200){ s.globalAlpha=1-(tt-2600)/600; for (let i=0;i<N-1;i++){ const mx=(px[i]+px[i+1])/2; s.strokeStyle='#4F9A4A'; s.lineWidth=2; s.beginPath(); s.arc(mx,rc[1]+yo+12,14,0,TP); s.stroke(); } s.globalAlpha=1; } }
+    px.forEach((x,i)=>g.drone(x,py[i],.72,t));
+    wind(g,R.x+14,rc[1]-6,t);
+    // power-supply area
+    const P={x:R.x+12,y:250,w:250,h:160};
+    panel(s,P.x,P.y,P.w,P.h,'rgba(47,109,181,.08)','rgba(47,109,181,.35)'); tag(s,'Power options',P.x+P.w/2,P.y,'#2F6DB5','#FFFFFF');
+    const opt=Math.floor(t/6000)%2, bu=[P.x+58,P.y+62], tu=[P.x+182,P.y+56];
+    g.drone(bu[0],bu[1],.62,t); s.strokeStyle='#2F6DB5'; s.lineWidth=1.5; s.strokeRect(bu[0]-14,bu[1]+16,28,12); s.fillStyle='#2F6DB5'; s.fillRect(bu[0]-12,bu[1]+18,20,8);
+    g.txt('Battery supply UAV',bu[0],bu[1]+50,'#2F6DB5','center',600,13);
+    g.drone(tu[0],tu[1],.62,t); g.ln(tu[0],tu[1]+10,tu[0],P.y+P.h-24,'#2F6DB5',1.5);
+    s.strokeStyle='#2F6DB5'; s.strokeRect(tu[0]-32,P.y+P.h-24,64,16); g.txt('Ground DC',tu[0],P.y+P.h-12,'#2F6DB5','center',600,12);
+    g.txt('Tethered UAV',tu[0],tu[1]-16,'#2F6DB5','center',600,13);
+    g.txt('or',P.x+P.w/2,P.y+78,'#2F6DB5','center',600,16);
+    s.fillStyle='rgba(244,247,251,.68)'; if (opt===0) s.fillRect(P.x+P.w/2+12,P.y+16,P.w/2-16,P.h-20); else s.fillRect(P.x+4,P.y+16,P.w/2-16,P.h-20);
+    // DC cable from the active option to the array, with flowing power
+    const src=opt===0?bu:tu, c0=[src[0],src[1]-8], c1=[px[0]-sp/2,py[0]+12], cm=[Math.min(c0[0],c1[0])-20,(c0[1]+c1[1])/2];
+    s.strokeStyle='#2F6DB5'; s.lineWidth=2; s.setLineDash([6,4]); s.beginPath(); s.moveTo(c0[0],c0[1]); s.quadraticCurveTo(cm[0],cm[1],c1[0],c1[1]); s.stroke(); s.setLineDash([]);
+    if (docked) for (let k=0;k<4;k++){ const p=((t*.0009)+k/4)%1, x=(1-p)*(1-p)*c0[0]+2*(1-p)*p*cm[0]+p*p*c1[0], y=(1-p)*(1-p)*c0[1]+2*(1-p)*p*cm[1]+p*p*c1[1]; s.fillStyle='#2F6DB5'; s.beginPath(); s.arc(x,y,3.6,0,TP); s.fill(); }
+    // docking close-up
+    const Q={x:P.x+P.w+12,y:250,w:R.x+R.w-(P.x+P.w+24),h:160};
+    panel(s,Q.x,Q.y,Q.w,Q.h,'rgba(79,154,74,.08)','rgba(79,154,74,.35)'); tag(s,'Mechanical and electrical docking',Q.x+Q.w/2,Q.y,'#3E7D3A','#FFFFFF');
+    const dc=(t%4000)/4000, gapQ=dc<.45?60*(1-ease(dc/.45)):0, qy=Q.y+72, qx=Q.x+Q.w/2;
+    const ax=qx-56-gapQ/2, bx=qx+56+gapQ/2;
+    g.drone(ax,qy,.75,t); g.drone(bx,qy,.75,t);
+    g.ln(ax-40,qy+14,ax+48,qy+14,'#3A4452',2.5); g.ln(bx-48,qy+14,bx+40,qy+14,'#3A4452',2.5);
+    s.fillStyle='#4F9A4A'; s.fillRect(ax+48,qy+6,8,16); s.fillRect(bx-56,qy+6,8,16);
+    if (gapQ<=4){ s.strokeStyle='#3E7D3A'; s.lineWidth=1.5; s.strokeRect(qx-9,qy+4,18,20); }
+    if (gapQ>4){ g.txt('Magnetic force',qx,qy-26,'#3E7D3A','center',600,14); s.strokeStyle='#3E7D3A'; s.lineWidth=2;
+      [[ax+62,1],[bx-62,-1]].forEach(([x,d])=>{ s.beginPath(); s.moveTo(x,qy-8); s.lineTo(x+d*14,qy-8); s.lineTo(x+d*9,qy-13); s.moveTo(x+d*14,qy-8); s.lineTo(x+d*9,qy-3); s.stroke(); }); }
+    else { s.strokeStyle='#E07B39'; s.lineWidth=2; s.beginPath(); for (let x=-34;x<=34;x++){ const y=qy+36+5*Math.sin(x*.45-t*.012); x===-34?s.moveTo(qx+x,y):s.lineTo(qx+x,y); } s.stroke();
+      g.txt('RF signal',qx-40,qy+41,'#E07B39','right',600,13);
+      s.strokeStyle='#2F6DB5'; s.lineWidth=2.4; s.beginPath(); s.moveTo(qx-34,qy+54); s.lineTo(qx+34,qy+54); s.lineTo(qx+27,qy+49); s.moveTo(qx+34,qy+54); s.lineTo(qx+27,qy+59); s.stroke();
+      g.txt('DC power',qx+40,qy+59,'#2F6DB5','left',600,13); }
+    // benefits
+    const rb=['Fixed spacing set by the dock','Rigid link lowers collision risk','Wired RF, no wireless sync','Power by supply UAV or tether'];
+    rb.forEach((txt,i)=>{ const x=R.x+20+(i%2)*(R.w/2), y=456+Math.floor(i/2)*30; s.strokeStyle='#4F9A4A'; s.lineWidth=2.4; s.beginPath(); s.moveTo(x,y-5); s.lineTo(x+5,y); s.lineTo(x+14,y-11); s.stroke(); g.txt(txt,x+22,y,'#3A4452','left',400,16); });
+    g.txt('Measured: 0.2 dB RF loss and 0.03 Ω through the connector, up to 91 W of DC power',R.x+20,Hh-30,'#5B6675','left',400,14);
+    return si; }
+
+  // =====================================================================
+  // 3. UAV swarm Yagi–Uda: three-element modules dock to raise the gain
+  // =====================================================================
+  const YAGI_SIM=[7.35,10.7,12.1,12.5,13.5,14.4,15.3,15.9,16.0,16.5];
+  function yagiAF(n,th){ const d=.29, beta=-(TP*d); let re=0, im=0; for (let i=0;i<n;i++){ const p=i*(TP*d*Math.cos(th)+beta); re+=Math.cos(p); im+=Math.sin(p); } return Math.hypot(re,im); }
+  function conceptYagi(g,t,W,Hh){ const s=g.s, cyc=15000, tt=t%cyc, step=2300, maxM=5;
+    const m=Math.min(maxM,1+Math.floor(tt/step)), arrive=m>1&&m<=maxM&&tt<maxM*step ? ease(clamp((tt%step)/900,0,1)) : 1;
+    g.ground(Hh-30,W);
+    const oy=232, ex=26, x0=40, modW=3*ex+8;
+    // pattern from the driven element along +x
+    const n=3*m, pk=yagiAF(n,0), dx=x0+ex; s.save(); s.translate(dx,oy-40); g.polar(0,0,50+YAGI_SIM[m-1]*12,0,a=>db(yagiAF(n,a)/pk*Math.pow((1+Math.cos(a))/2,.8)),180,25,.85); s.restore();
+    for (let k=0;k<m;k++){ const last=k===m-1, off=last?(1-arrive)*300:0, bx=x0+k*modW+off, by=oy;
+      g.drone(bx+ex,by,.62,t); g.ln(bx-6,by+12,bx+3*ex+2,by+12,C.muted,2);
+      for (let e=0;e<3;e++){ const idx=k*3+e, hgt=idx===0?62:idx===1?60:58-idx*1.2, col=idx===1?'#D9482B':'#C9A227'; g.ln(bx+e*ex,by-6,bx+e*ex,by-6-hgt,col,3.2); }
+      if (k>0 && !(last && arrive<1)){ s.fillStyle=C.sig; s.fillRect(bx-9,by+7,7,10); } }
+    g.txt('Fed element',x0+ex,oy-112,'#D9482B','center',600,13);
+    // gain chart (simulated)
+    const cx=W-250, cy=34, cw=220, ch=110; s.fillStyle='rgba(255,255,255,.6)'; s.fillRect(cx-10,cy-24,cw+24,ch+58);
+    g.txt('Gain vs. number of UAVs',cx,cy-6,C.ink,'left',600,15);
+    s.strokeStyle=C.grid; s.lineWidth=1; s.strokeRect(cx,cy,cw,ch);
+    const X=i=>cx+i/9*cw, Y=v=>cy+ch-(v-6)/12*ch;
+    s.strokeStyle='rgba(30,43,58,.25)'; s.lineWidth=1.6; s.beginPath(); YAGI_SIM.forEach((v,i)=>i?s.lineTo(X(i),Y(v)):s.moveTo(X(i),Y(v))); s.stroke();
+    s.strokeStyle=C.beam; s.lineWidth=2.6; s.beginPath(); for (let i=0;i<m;i++){ i?s.lineTo(X(i),Y(YAGI_SIM[i])):s.moveTo(X(i),Y(YAGI_SIM[i])); } s.stroke();
+    for (let i=0;i<m;i++){ s.fillStyle=C.beam; s.beginPath(); s.arc(X(i),Y(YAGI_SIM[i]),3.5,0,TP); s.fill(); }
+    g.txt('1',X(0),cy+ch+16,C.muted,'center',400,13); g.txt('10',X(9),cy+ch+16,C.muted,'center',400,13); g.txt('UAVs',cx+cw/2,cy+ch+16,C.muted,'center',400,13);
+    g.txt('UAV modules',24,34,C.muted,'left',400,16); g.txt(String(m)+' ('+n+' elements)',150,34,C.ink,'left',600,16);
+    g.txt('Simulated gain',24,58,C.muted,'left',400,16); g.txt(String(Math.round(YAGI_SIM[m-1]*100)/100)+' dBi',150,58,C.sig,'left',600,16);
+    return m; }
+
+  // =====================================================================
+  // 4. Near-isotropic scan: color-mapped UV plots, flat array vs optimized 3D array
+  // =====================================================================
+  const ISO = (function(){
+    const r = rng(17), flat = [], cube = [];
+    for (let i=0;i<6;i++) for (let j=0;j<6;j++) flat.push([(i-2.5)*.5,(j-2.5)*.5,0]);
+    for (let i=0;i<40;i++){ const ph=Math.acos(1-2*(i+.5)/40), th=Math.PI*(1+Math.sqrt(5))*(i+.5); cube.push([.8*Math.cos(th)*Math.sin(ph),.8*Math.sin(th)*Math.sin(ph),.8*Math.cos(ph)]); } r();
+    const epFlat = w => w>0 ? Math.pow(w,1.2) : .03*Math.abs(w), epIso = () => 1;
+    function F(el,ep,u,v,w,u0,v0,w0){ let re=0, im=0; for (const e of el){ const p=TP*(e[0]*(u-u0)+e[1]*(v-v0)+e[2]*(w-w0)); re+=Math.cos(p); im+=Math.sin(p); } return Math.hypot(re,im)/el.length*ep(w); }
+    // directivity vs. scan angle (azimuth 30 degrees), integrated over the sphere
+    function dirCurve(el,ep){ const out=[], ph0=30*D;
+      for (let a=0;a<=180;a+=6){ const t0=a*D, u0=Math.sin(t0)*Math.cos(ph0), v0=Math.sin(t0)*Math.sin(ph0), w0=Math.cos(t0); let sum=0;
+        for (let ti=0;ti<36;ti++){ const th=(ti+.5)*5*D, st=Math.sin(th), ct=Math.cos(th); for (let pi=0;pi<36;pi++){ const ph=pi*10*D, f=F(el,ep,st*Math.cos(ph),st*Math.sin(ph),ct,u0,v0,w0); sum+=f*f*st; } }
+        const pk=F(el,ep,u0,v0,w0,u0,v0,w0); out.push(10*Math.log10(pk*pk/(sum*(5*D)*(10*D)/(4*Math.PI)))); }
+      return out; }
+    // HPBW and PSLL from a cut through zenith and the beam direction
+    function cutStats(el,ep,isFlat){ const hp=[], ps=[], ph0=30*D;
+      for (let a=0;a<=180;a+=6){ if (isFlat && a>90){ hp.push(null); ps.push(null); continue; }
+        const t0=a*D, u0=Math.sin(t0)*Math.cos(ph0), v0=Math.sin(t0)*Math.sin(ph0), w0=Math.cos(t0), arr=[];
+        for (let k=0;k<720;k++){ const al=-180+k*.5, T=Math.abs(al)*D, F2=(al<0?ph0+Math.PI:ph0); arr.push(db(F(el,ep,Math.sin(T)*Math.cos(F2),Math.sin(T)*Math.sin(F2),Math.cos(T),u0,v0,w0))); }
+        const n=arr.length, at=i=>arr[((i%n)+n)%n]; let mi=Math.round((a+180)*2)%n; while (at(mi-1)>at(mi)) mi--; while (at(mi+1)>at(mi)) mi++; const pk=at(mi);
+        let l=mi, r=mi; while (at(l-1)>pk-3 && mi-l<n/2) l--; while (at(r+1)>pk-3 && r-mi<n/2) r++;
+        hp.push((r-l)*.5);
+        let lo=mi, hi=mi; while (at(lo-1)<at(lo) && mi-lo<n/2) lo--; while (at(hi+1)<at(hi) && hi-mi<n/2) hi++;
+        let sl=-60; for (let i=hi+1;i<lo+n;i++){ const v=at(i); if (v>=at(i-1) && v>=at(i+1)) sl=Math.max(sl,v); } ps.push(sl-pk); }
+      return {hp, ps}; }
+    const RES=72, mk=()=>{ const c=document.createElement('canvas'); c.width=c.height=RES; return c; };
+    return {flat, cube, epFlat, epIso, F, RES, bufs:[mk(),mk(),mk(),mk()]};
+  })();
+  // Analytical results for 2-D arrays over steered elevation angles -180..180 deg in 10 deg steps, read from the 2025 TAP paper
+  const PAPER={"gain":{"hex":[15.76,15.76,15.4,15.21,15.32,15.48,15.47,15.45,15.37,15.29,15.4,15.5,15.57,15.63,15.48,15.32,15.47,15.89,16.07,15.87,15.54,15.4,15.54,15.75,15.85,15.72,15.47,15.33,15.43,15.68,15.85,15.74,15.38,15.18,15.32,15.7,15.7],"ps":[15.52,15.52,15.52,15.52,15.52,15.51,15.52,15.52,15.52,15.52,15.52,15.52,15.52,15.51,15.51,15.52,15.51,15.52,15.52,15.52,15.52,15.52,15.51,15.51,15.52,15.52,15.52,15.52,15.52,15.52,15.52,15.51,15.51,15.52,15.52,15.52,15.52],"rd":[15.51,15.51,15.52,15.51,15.5,15.48,15.48,15.48,15.5,15.5,15.51,15.5,15.51,15.52,15.53,15.52,15.51,15.51,15.5,15.51,15.52,15.51,15.5,15.5,15.51,15.51,15.52,15.51,15.5,15.48,15.47,15.48,15.49,15.5,15.5,15.5,15.5]},"hpbw":{"hex":[5.1,5.1,4.99,4.89,4.94,5.09,5.14,5.1,4.99,4.93,4.93,5.04,5.18,5.18,5.07,4.92,4.93,5.07,5.14,5.07,4.93,4.92,5.07,5.18,5.18,5.04,4.93,4.93,4.99,5.1,5.14,5.09,4.94,4.89,4.99,5.1,5.1],"ps":[4.39,4.39,4.4,4.41,4.4,4.4,4.36,4.31,4.26,4.26,4.27,4.29,4.33,4.37,4.39,4.39,4.39,4.38,4.37,4.38,4.39,4.41,4.4,4.39,4.37,4.33,4.29,4.27,4.27,4.29,4.31,4.36,4.39,4.39,4.37,4.37,4.37],"rd":[4.23,4.23,4.28,4.33,4.32,4.3,4.3,4.3,4.3,4.26,4.25,4.25,4.31,4.37,4.39,4.37,4.32,4.25,4.22,4.27,4.3,4.3,4.3,4.3,4.3,4.28,4.27,4.27,4.25,4.25,4.29,4.37,4.41,4.4,4.33,4.28,4.28]},"psll":{"hex":[-4.78,-4.78,-5.63,-6.03,-5.92,-5.03,-4.18,-4.26,-5.06,-5.71,-5.87,-5.56,-4.74,-4.76,-5.71,-6.07,-5.4,-4.68,-4.76,-5.05,-5.54,-5.94,-5.82,-5.09,-4.76,-5.59,-5.89,-5.71,-5.06,-4.26,-4.19,-5.04,-5.92,-6.03,-5.56,-5.04,-5.04],"ps":[-8.26,-8.26,-8.25,-8.26,-8.26,-8.26,-8.26,-8.18,-8.24,-8.26,-8.32,-8.31,-8.26,-8.27,-8.27,-8.27,-8.3,-8.29,-8.27,-8.25,-8.26,-8.26,-8.26,-8.26,-8.26,-8.18,-8.17,-8.26,-8.33,-8.3,-8.28,-8.26,-8.27,-8.27,-8.28,-8.3,-8.3],"rd":[-7.15,-7.15,-7.0,-6.85,-7.13,-8.05,-7.62,-7.12,-7.12,-7.08,-7.08,-7.13,-7.32,-7.38,-7.25,-7.18,-7.18,-7.04,-7.04,-7.14,-6.98,-6.85,-7.08,-7.88,-7.86,-7.15,-7.12,-7.09,-7.07,-7.11,-7.31,-7.38,-7.22,-7.16,-7.16,-7.08,-7.08]}};
+  const VIRIDIS=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+  function viridis(f){ f=clamp(f,0,1)*4; const i=Math.min(3,Math.floor(f)), u=f-i, a=VIRIDIS[i], b=VIRIDIS[i+1]; return [a[0]+(b[0]-a[0])*u|0, a[1]+(b[1]-a[1])*u|0, a[2]+(b[2]-a[2])*u|0]; }
+  function uvDisc(buf,el,ep,lower,u0,v0,w0){ const R=ISO.RES, cx=buf.getContext('2d'), img=cx.createImageData(R,R), d=img.data, h=(R-1)/2;
+    for (let py=0;py<R;py++) for (let px=0;px<R;px++){ const u=(px-h)/h, v=-(py-h)/h, r2=u*u+v*v, o=(py*R+px)*4; if (r2>1){ d[o+3]=0; continue; }
+      const w=(lower?-1:1)*Math.sqrt(1-r2), val=Math.max(-30,db(ISO.F(el,ep,u,v,w,u0,v0,w0))), c=viridis((val+30)/30); d[o]=c[0]; d[o+1]=c[1]; d[o+2]=c[2]; d[o+3]=255; }
+    cx.putImageData(img,0,0); }
+  function isoView(g,cx,cy,el,u0,v0,w0,flat){ const s=g.s, S=46, c30=Math.cos(Math.PI/6), s30=.5;
+    const P=(x,y,z)=>[cx+(x-y)*c30*S, cy+(x+y)*s30*S-z*S];
+    [[[1.25,0,0],'x','#C8553D'],[[0,1.25,0],'y','#1D9E75'],[[0,0,1.25],'z','#2F6DB5']].forEach(([v,l,c])=>{ const o=P(0,0,0), e=P(...v);
+      g.ln(o[0],o[1],e[0],e[1],c,1.6); g.txt(l,e[0]+(l==='y'?-8:6),e[1]+(l==='z'?-4:10),c,'center',600,13); });
+    el.map(e=>({e,p:P(e[0],e[1],e[2]),d:e[0]+e[1]-e[2]})).sort((a,b)=>a.d-b.d).forEach(o=>{ s.fillStyle=flat?'#3A4452':'#1F2A37'; s.beginPath(); s.arc(o.p[0],o.p[1],3.6,0,TP); s.fill(); s.strokeStyle='#FFFFFF'; s.lineWidth=1; s.stroke(); });
+    const o=P(0,0,0), e=P(u0*1.15,v0*1.15,w0*1.15); s.strokeStyle='#E8A33D'; s.lineWidth=2.6; s.beginPath(); s.moveTo(o[0],o[1]); s.lineTo(e[0],e[1]); s.stroke();
+    const ang=Math.atan2(e[1]-o[1],e[0]-o[0]); s.fillStyle='#E8A33D'; s.beginPath(); s.moveTo(e[0],e[1]); s.lineTo(e[0]-9*Math.cos(ang-.4),e[1]-9*Math.sin(ang-.4)); s.lineTo(e[0]-9*Math.cos(ang+.4),e[1]-9*Math.sin(ang+.4)); s.closePath(); s.fill(); }
+  function conceptIsotropic(g,t,W,Hh){ const s=g.s, cyc=16000, p=(t%cyc)/cyc, sc=p<.5?ease(p*2):1-ease((p-.5)*2), tdeg=-180+360*sc, th0=Math.abs(tdeg)*D, ph0=(tdeg<0?210:30)*D;
+    const u0=Math.sin(th0)*Math.cos(ph0), v0=Math.sin(th0)*Math.sin(ph0), w0=Math.cos(th0), Rd=54;
+    const rows=[{y:88,el:ISO.flat,ep:ISO.epFlat,name:'Planar array (6 × 6)'},{y:248,el:ISO.cube,ep:ISO.epIso,name:'Proposed 3D array'}];
+    rows.forEach((row,ri)=>{ g.txt(row.name,20,row.y-Rd-12,C.ink,'left',600,15); isoView(g,92,row.y+8,row.el,u0,v0,w0,ri===0);
+      [0,1].forEach(hemi=>{ const cx=250+hemi*136, buf=ISO.bufs[ri*2+hemi];
+        uvDisc(buf,row.el,row.ep,hemi===1,u0,v0,w0);
+        s.imageSmoothingEnabled=true; s.drawImage(buf,cx-Rd,row.y-Rd,2*Rd,2*Rd);
+        s.strokeStyle=C.grid; s.lineWidth=1.2; s.beginPath(); s.arc(cx,row.y,Rd,0,TP); s.stroke();
+        s.strokeStyle='rgba(255,255,255,.3)'; s.lineWidth=1; s.beginPath(); s.moveTo(cx-Rd,row.y); s.lineTo(cx+Rd,row.y); s.moveTo(cx,row.y-Rd); s.lineTo(cx,row.y+Rd); s.stroke();
+        const onThis = hemi===0 ? w0>=0 : w0<0; if (onThis){ const mx=cx+u0*Rd, my=row.y-v0*Rd; s.strokeStyle='#FFFFFF'; s.lineWidth=1.6; s.beginPath(); s.arc(mx,my,7,0,TP); s.stroke(); }
+        g.txt(hemi===0?'Upper hemisphere':'Lower hemisphere',cx,row.y+Rd+16,C.muted,'center',400,12); }); });
+    // color bar
+    const bx=460, by=40, bh=250; for (let i=0;i<bh;i++){ const c=viridis(1-i/bh); s.fillStyle='rgb('+c.join(',')+')'; s.fillRect(bx,by+i,12,1); }
+    s.strokeStyle=C.grid; s.strokeRect(bx,by,12,bh); g.txt('0 dB',bx+18,by+8,C.muted,'left',400,12); g.txt('−15',bx+18,by+bh/2+4,C.muted,'left',400,12); g.txt('−30',bx+18,by+bh,C.muted,'left',400,12);
+    // gain, HPBW and PSLL vs. steered angle: analytical data from the paper, with the planar-array scan limit
+    const cx0=540, cw=W-cx0-24, X=d=>cx0+(d+180)/360*cw;
+    g.txt('Performance vs. steered angle',cx0,26,C.ink,'left',600);
+    const tdegR=Math.round(tdeg);
+    const SER=[{k:'hex',c:'#C8553D',w:2,dash:[]},{k:'ps',c:'#7FB8E8',w:2,dash:[5,4]},{k:'rd',c:'#1D9E75',w:2.4,dash:[]}];
+    const charts=[{n:'Gain',k:'gain',u:' dB',lo:15,hi:16.4,dec:2},{n:'HPBW',k:'hpbw',u:'°',lo:4,hi:5.4,dec:2},{n:'PSLL',k:'psll',u:' dB',lo:-9,hi:-3.5,dec:1}];
+    const valAt=cv=>{ const fi=(tdeg+180)/10, i=Math.min(cv.length-2,Math.floor(fi)); return cv[i]+(cv[i+1]-cv[i])*(fi-i); };
+    charts.forEach((ch,ci)=>{ const y0=56+ci*80, hh=56, Y=v=>y0+hh-(clamp(v,ch.lo,ch.hi)-ch.lo)/(ch.hi-ch.lo)*hh;
+      s.fillStyle='#FFFFFF'; s.fillRect(cx0,y0,cw,hh);
+      // planar arrays only reach about +/-40 to +/-50 degrees
+      s.fillStyle='rgba(200,85,61,.07)'; s.fillRect(cx0,y0,X(-50)-cx0,hh); s.fillRect(X(50),y0,cx0+cw-X(50),hh);
+      s.strokeStyle=C.grid; s.lineWidth=1; s.strokeRect(cx0,y0,cw,hh);
+      SER.forEach(se=>{ const cv=PAPER[ch.k][se.k]; s.strokeStyle=se.c; s.lineWidth=se.w; s.setLineDash(se.dash); s.beginPath(); cv.forEach((v,i)=>{ const x=X(-180+i*10); i?s.lineTo(x,Y(v)):s.moveTo(x,Y(v)); }); s.stroke(); s.setLineDash([]);
+        s.fillStyle=se.c; s.beginPath(); s.arc(X(tdeg),Y(valAt(cv)),3.6,0,TP); s.fill(); });
+      g.txt(ch.n,cx0+6,y0+13,C.ink,'left',600,12);
+      g.txt('Conformal '+valAt(PAPER[ch.k].hex).toFixed(ch.dec)+ch.u,cx0+cw-118,y0-4,'#C8553D','right',600,11);
+      g.txt('Proposed '+valAt(PAPER[ch.k].rd).toFixed(ch.dec)+ch.u,cx0+cw,y0-4,'#1D9E75','right',600,11); });
+    s.strokeStyle='rgba(31,42,55,.3)'; s.setLineDash([3,3]); s.beginPath(); s.moveTo(X(tdeg),56); s.lineTo(X(tdeg),56+2*80+56); s.stroke(); s.setLineDash([]);
+    [[-180,'−180°'],[-90,'−90°'],[0,'0°'],[90,'90°'],[180,'180°']].forEach(([d,l])=>g.txt(l,X(d),Hh-38,C.muted,'center',400,11));
+    [['Conformal',SER[0]],['Point source',SER[1]],['Rotated dipole',SER[2]]].forEach(([l,se],i)=>{ const lx=cx0+i*100, ly=Hh-22; s.strokeStyle=se.c; s.lineWidth=2.2; s.setLineDash(se.dash); s.beginPath(); s.moveTo(lx,ly-4); s.lineTo(lx+16,ly-4); s.stroke(); s.setLineDash([]); g.txt(l,lx+20,ly,'#3A4452','left',400,11); });
+    g.txt('Beam steered to '+tdegR+'°',cx0,Hh-6,C.ink,'left',600,13);
+    return sc; }
+
+  // =====================================================================
+  // 4b. Near-isotropic 3D array tracking satellites, aircraft and ground stations
+  // =====================================================================
+  const TRK = (function(){
+    const EL=[]; for (let i=0;i<40;i++){ const ph=Math.acos(1-2*(i+.5)/40), th=Math.PI*(1+Math.sqrt(5))*(i+.5); EL.push([.8*Math.cos(th)*Math.sin(ph),.8*Math.sin(th)*Math.sin(ph),.8*Math.cos(ph)]); }
+    return {EL};
+  })();
+  function trkGain(u,v,w,u0,v0,w0){ let re=0, im=0; for (const e of TRK.EL){ const p=TP*(e[0]*(u-u0)+e[1]*(v-v0)+e[2]*(w-w0)); re+=Math.cos(p); im+=Math.sin(p); } return Math.max(1e-4,Math.hypot(re,im)/TRK.EL.length); }
+  const TRK_STOPS=[[24,95,165],[29,158,117],[239,159,39],[226,75,74]];
+  function trkMap(f){ f=clamp(f,0,1)*3; const i=Math.min(2,Math.floor(f)), u=f-i, a=TRK_STOPS[i], b=TRK_STOPS[i+1]; return [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u]; }
+  function slerp3(a,b,t){ const d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1), om=Math.acos(d); if (om<1e-4) return b; const s=Math.sin(om); return a.map((v,i)=>v*Math.sin((1-t)*om)/s+b[i]*Math.sin(t*om)/s); }
+  const nrm=v=>{ const l=Math.hypot(...v); return v.map(x=>x/l); };
+  function conceptTracking(g,t,W,Hh){ const c=g.s, cx=W/2, cy=Hh*.53, R=232, GZ=-.55, DR=25, INK='#1F2A37', MUTED='#5B6675', ON='#B76E00';
+    const camAz=-30*D+t*.00006, camEl=20*D;
+    const P=(x,y,z)=>{ const ca=Math.cos(camAz), sa=Math.sin(camAz), ce=Math.cos(camEl), se=Math.sin(camEl), X=x*ca-y*sa, Y=x*sa+y*ca; return [cx+X, cy-(Y*se+z*ce), Y*ce-z*se]; };
+    const s=t*.001, T=[
+      {k:'sat',n:'Satellite A',p:[1.15*Math.cos(.15*s),.48*Math.sin(.15*s),.92]},
+      {k:'air',n:'Aircraft above the swarm',p:[1.05*Math.cos(-.35*s+2),1.05*Math.sin(-.35*s+2),.32],dir:-1},
+      {k:'gs',n:'Ground station 1',p:[.9,-.55,GZ]},
+      {k:'air',n:'Aircraft below the swarm',p:[Math.cos(.3*s+4),Math.sin(.3*s+4),-.28],dir:1},
+      {k:'sat',n:'Satellite B',p:[-1.1*Math.cos(.12*s+1),.6,.7+.1*Math.sin(.12*s)]},
+      {k:'gs',n:'Ground station 2',p:[-.75,.7,GZ]}];
+    const DW=2600, TR=1500, CYC=DW+TR, i=Math.floor(t/CYC)%T.length, ph=t%CYC, a=T[i], b=T[(i+1)%T.length];
+    let d=nrm(a.p), cur=i; if (ph>DW){ const e=ease((ph-DW)/TR); d=nrm(slerp3(nrm(a.p),nrm(b.p),e)); if (e>.5) cur=(i+1)%T.length; }
+    // ground plane with a light grid
+    const gr=1.45; c.fillStyle='rgba(126,163,94,.16)'; c.beginPath(); for (let k=0;k<=72;k++){ const q=P(gr*R*Math.cos(k*5*D),gr*R*Math.sin(k*5*D),GZ*R); k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); } c.fill();
+    c.strokeStyle='rgba(94,127,66,.35)'; c.lineWidth=1;
+    for (let k=-3;k<=3;k++){ const o=k*.45, h=gr*Math.sqrt(1-Math.pow(o/gr,2)), a1=P(o*R,-h*R,GZ*R), a2=P(o*R,h*R,GZ*R), b1=P(-h*R,o*R,GZ*R), b2=P(h*R,o*R,GZ*R);
+      c.beginPath(); c.moveTo(a1[0],a1[1]); c.lineTo(a2[0],a2[1]); c.moveTo(b1[0],b1[1]); c.lineTo(b2[0],b2[1]); c.stroke(); }
+    c.strokeStyle='#C9D1DC'; c.setLineDash([5,6]); c.lineWidth=1.2; c.beginPath(); for (let k=0;k<=72;k++){ const q=P(R*Math.cos(k*5*D),R*Math.sin(k*5*D),0); k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); } c.stroke(); c.setLineDash([]);
+    const hz=P(R,0,0); g.txt('Swarm horizon',hz[0]+10,hz[1]+6,MUTED,'left',400,19);
+    const items=[];
+    T.forEach((tg,j)=>{ const q=P(tg.p[0]*R,tg.p[1]*R,tg.p[2]*R), on=j===cur; items.push({z:q[2], f:()=>{ const col=on?ON:INK;
+      if (tg.k!=='gs'){ const g0=P(tg.p[0]*R,tg.p[1]*R,GZ*R); c.strokeStyle='rgba(91,102,117,.25)'; c.setLineDash([3,4]); c.lineWidth=1; c.beginPath(); c.moveTo(q[0],q[1]); c.lineTo(g0[0],g0[1]); c.stroke(); c.setLineDash([]); }
+      if (tg.k==='sat'){ c.save(); c.translate(q[0],q[1]); c.rotate(-.35); c.fillStyle=col; c.fillRect(-8,-8,16,16); c.strokeStyle=col; c.lineWidth=2; [-1,1].forEach(dd=>{ c.strokeRect(dd>0?13:-41,-7,28,14); c.beginPath(); c.moveTo(dd*8,0); c.lineTo(dd*13,0); c.stroke(); }); c.restore(); }
+      else if (tg.k==='gs'){ c.strokeStyle=col; c.fillStyle=col; c.lineWidth=2.4; c.beginPath(); c.moveTo(q[0]-10,q[1]); c.lineTo(q[0],q[1]-14); c.lineTo(q[0]+10,q[1]); c.stroke(); c.beginPath(); c.arc(q[0]+2,q[1]-22,13,Math.PI*.75,Math.PI*1.75); c.closePath(); c.stroke(); c.fillRect(q[0]-14,q[1],28,4); }
+      else { const an=Math.atan2(tg.p[1],tg.p[0])+tg.dir*.05, q2=P(Math.cos(an)*R*1.05,Math.sin(an)*R*1.05,tg.p[2]*R); c.save(); c.translate(q[0],q[1]); c.rotate(Math.atan2(q2[1]-q[1],q2[0]-q[0])); c.fillStyle=col;
+        c.beginPath(); c.moveTo(22,0); c.lineTo(-14,-3); c.lineTo(-20,-11); c.lineTo(-24,-11); c.lineTo(-20,0); c.lineTo(-24,11); c.lineTo(-20,11); c.lineTo(-14,3); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(4,-2); c.lineTo(-6,-16); c.lineTo(-10,-16); c.lineTo(-4,-2); c.moveTo(4,2); c.lineTo(-6,16); c.lineTo(-10,16); c.lineTo(-4,2); c.fill(); c.restore(); }
+      g.txt(tg.n,q[0],q[1]+(tg.k==='gs'?26:-22),on?ON:MUTED,'center',on?600:400,19); }}); });
+    // beam pattern of the 3D array, steered toward the current target
+    const NT=37, NP=72, pts=new Array(NT*NP), dbv=new Float32Array(NT*NP), L=R*.9;
+    for (let a2=0;a2<NT;a2++){ const th=a2*5*D, sn=Math.sin(th), w=Math.cos(th); for (let b2=0;b2<NP;b2++){ const f=b2*5*D, u=sn*Math.cos(f), v=sn*Math.sin(f), dd=Math.max(-DR,20*Math.log10(trkGain(u,v,w,d[0],d[1],d[2]))), r=(dd+DR)/DR*L; dbv[a2*NP+b2]=dd; pts[a2*NP+b2]=P(r*u,r*v,r*w); } }
+    for (let a2=0;a2<NT-1;a2++) for (let b2=0;b2<NP;b2++){ const b3=(b2+1)%NP, i1=a2*NP+b2, i2=a2*NP+b3, i3=(a2+1)*NP+b3, i4=(a2+1)*NP+b2, m=(dbv[i1]+dbv[i2]+dbv[i3]+dbv[i4])/4; if (m<=-DR+.5) continue;
+      items.push({z:(pts[i1][2]+pts[i2][2]+pts[i3][2]+pts[i4][2])/4, f:()=>{ const col=trkMap((m+DR)/DR); c.fillStyle=c.strokeStyle='rgba('+(col[0]|0)+','+(col[1]|0)+','+(col[2]|0)+',.82)'; c.lineWidth=.5;
+        c.beginPath(); c.moveTo(pts[i1][0],pts[i1][1]); c.lineTo(pts[i2][0],pts[i2][1]); c.lineTo(pts[i3][0],pts[i3][1]); c.lineTo(pts[i4][0],pts[i4][1]); c.closePath(); c.fill(); c.stroke(); }}); }
+    TRK.EL.forEach(e=>{ const q=P(e[0]*60,e[1]*60,e[2]*60); items.push({z:q[2]-1, f:()=>{ c.fillStyle=INK; c.beginPath(); c.ellipse(q[0],q[1],8,3.6,0,0,TP); c.fill(); c.strokeStyle=MUTED; c.lineWidth=1; [-1,1].forEach(o=>{ c.beginPath(); c.ellipse(q[0]+o*10,q[1]-3,5.5,1.8,0,0,TP); c.stroke(); }); }}); });
+    items.sort((x,y)=>y.z-x.z).forEach(it=>it.f());
+    const az=(Math.atan2(d[1],d[0])/D+360)%360, el=Math.asin(d[2])/D;
+    g.txt('Tracking: '+T[cur].n,24,Hh-22,INK,'left',600,21);
+    g.txt('Azimuth '+Math.round(az)+'°, elevation '+(el>=0?'+':'')+Math.round(el)+'°',W-24,Hh-22,MUTED,'right',400,19);
+    // color scale
+    const gx=W-200, gy=34, grd=c.createLinearGradient(gx,0,gx+150,0); TRK_STOPS.forEach((cc,k)=>grd.addColorStop(k/3,'rgb('+cc.join(',')+')'));
+    c.fillStyle=grd; c.fillRect(gx,gy,150,10); g.txt('−25',gx-6,gy+10,MUTED,'right',400,15); g.txt('0 dB',gx+156,gy+10,MUTED,'left',400,15);
+    return cur; }
+
+  // =====================================================================
+  // 5. Harmonic radar for tagged bees with coherent integration
+  // =====================================================================
+  const BEE_R=rng(3), BEE_NOISE=[...Array(4000)].map(()=>BEE_R()*2-1);
+  function conceptBees(g,t,W,Hh){ const s=g.s, cyc=11000, tt=t%cyc;
+    const gy=190; g.ground(gy,W);
+    // hives
+    [[90,'Colony A'],[330,'Colony B']].forEach(([x,l],i)=>{ s.strokeStyle=C.ink; s.lineWidth=2; for (let k=0;k<3;k++){ s.fillStyle=k%2?'#F2C14E':'#E8A93A'; s.fillRect(x-26+k*2,gy-22-k*18,52-k*4,18); s.strokeRect(x-26+k*2,gy-22-k*18,52-k*4,18); } g.txt(l,x,gy+28,C.muted,'center',400,14); });
+    // robber bee path between hives
+    const bp=(t*.00025)%1, bx=90+(330-90)*bp, by=gy-90-60*Math.sin(bp*Math.PI)+6*Math.sin(t*.02);
+    s.fillStyle=C.beam; s.beginPath(); s.ellipse(bx,by,7,4.5,0,0,TP); s.fill(); s.strokeStyle=C.ink; s.lineWidth=1.5; s.beginPath(); s.ellipse(bx-2,by-6,4,2.5,-.5,0,TP); s.ellipse(bx+2,by-6,4,2.5,.5,0,TP); s.stroke();
+    g.ln(bx,by+4,bx,by+12,C.sig,1.5); g.txt('Tagged robber bee',bx,by-16,C.ink,'center',600,14);
+    // radar unit
+    const rx=W-120, ry=gy-40; g.ln(rx,gy,rx,ry,C.ink,3); s.strokeStyle=C.ink; s.lineWidth=2.5; s.beginPath(); s.arc(rx,ry,22,Math.PI*.6,Math.PI*1.4); s.stroke();
+    g.txt('Harmonic radar',rx,gy+28,C.muted,'center',400,14);
+    // waves: f out (amber, wide), 2f back (teal, tight)
+    const ang=Math.atan2(by-ry,bx-rx), dist=Math.hypot(bx-rx,by-ry);
+    for (let j=0;j<3;j++){ const p=((t*.0005)+j/3)%1; s.globalAlpha=(1-p)*.8; s.strokeStyle=C.beam; s.lineWidth=2.2; s.beginPath(); s.arc(rx,ry,30+p*(dist-40),ang-.08,ang+.08); s.stroke(); }
+    for (let j=0;j<6;j++){ const p=((t*.0005)+j/6)%1; s.globalAlpha=(1-p)*.8; s.strokeStyle=C.sig; s.lineWidth=1.6; s.beginPath(); s.arc(bx,by,12+p*(dist-40),ang-.08,ang+.08); s.stroke(); }
+    s.globalAlpha=1;
+    g.chip('Sends f',rx-160,ry-56,C.beam); g.chip('Tag replies at 2f',rx-180,ry-26,C.sig); g.txt('18.4 GHz → LNB → 1 GHz → SDR',W-24,22,C.muted,'right',400,13);
+    // receiver trace with coherent integration
+    const nWin=Math.round(20*Math.pow(100,clamp(tt/9000,0,1))), SN=[[20,10],[200,20],[1000,26],[2000,35]];
+    let snr=10; for (let k=1;k<SN.length;k++){ if (nWin<=SN[k][0]){ const f=(Math.log10(nWin)-Math.log10(SN[k-1][0]))/(Math.log10(SN[k][0])-Math.log10(SN[k-1][0])); snr=SN[k-1][1]+f*(SN[k][1]-SN[k-1][1]); break; } snr=SN[k][1]; }
+    const nInt=nWin, x0=24, y0=gy+56, w=W-260, h=80;
+    if (C.strip){ s.fillStyle=C.strip; s.fillRect(x0,y0,w,h); s.strokeStyle=C.stripGrid; s.lineWidth=1; for (let gx=x0;gx<x0+w;gx+=16){ s.beginPath(); s.moveTo(gx,y0); s.lineTo(gx,y0+h); s.stroke(); } for (let gy2=y0;gy2<y0+h;gy2+=16){ s.beginPath(); s.moveTo(x0,gy2); s.lineTo(x0+w,gy2); s.stroke(); } }
+    s.strokeStyle=C.grid; s.lineWidth=1; s.strokeRect(x0,y0,w,h);
+    s.strokeStyle=C.ink; s.lineWidth=1.3; s.beginPath();
+    const off=Math.floor(t*.05)%2000;
+    for (let i=0;i<=200;i++){ const x=x0+i/200*w, sig=Math.exp(-Math.pow((i-130)/4,2))*.55, n=BEE_NOISE[(i*7+off)%4000]*1.6*Math.pow(10,-(snr-10)/20)*(1+.0*i); const v=clamp(sig+n*.6,-1,1); const y=y0+h*.75-v*h*.6; i?s.lineTo(x,y):s.moveTo(x,y); }
+    s.stroke(); g.txt('Received 2f signal',x0,y0-8,C.muted,'left',400,14);
+    if (snr>17){ g.txt('Tag detected',x0+130/200*w,y0+14,C.sig,'center',600,14); }
+    const tx=W-220; g.txt('LNB + SDR receiver',tx,y0+6,C.ink,'left',600);
+    g.txt('Windows',tx,y0+34,C.muted); g.txt(String(nInt),W-24,y0+34,C.ink,'right',600);
+    g.txt('SNR',tx,y0+60,C.muted); g.txt(Math.round(snr)+' dB',W-24,y0+60,C.sig,'right',600);
+    return nInt; }
+
+  // =====================================================================
+  // 6. FMCW radar traffic-gesture classification with feature fusion
+  // =====================================================================
+  const GESTURES=[{n:'Stop',f:t=>[0,100]},{n:'Go',f:t=>[-50+45*Math.sin(t*.008),95]},{n:'Turn left',f:t=>[80,180]}];
+  const SPEC=[]; let specLast=0;
+  function conceptFMCW(g,t,W,Hh){ const s=g.s, per=4000, gi=Math.floor(t/per)%3, gt=t%per, G=GESTURES[gi];
+    const gy=Hh-40; g.ground(gy,W);
+    // officer
+    const ox=110, hy=gy-110; s.strokeStyle=C.ink; s.lineWidth=3; s.beginPath(); s.arc(ox,hy,11,0,TP); s.stroke();
+    g.ln(ox,hy+11,ox,gy-45,C.ink,3); g.ln(ox,gy-45,ox-12,gy,C.ink,3); g.ln(ox,gy-45,ox+12,gy,C.ink,3);
+    const [aR,aL]=G.f(t); const sh=[ox,hy+26];
+    [aR,aL].forEach(a=>{ g.ln(sh[0],sh[1],sh[0]+Math.cos(a*D)*52,sh[1]+Math.sin(a*D)*52,C.ink,3); });
+    // car with radar
+    const cx=330; s.strokeStyle=C.ink; s.lineWidth=2.5; s.beginPath(); s.roundRect(cx,gy-46,150,30,8); s.moveTo(cx+30,gy-46); s.lineTo(cx+50,gy-70); s.lineTo(cx+110,gy-70); s.lineTo(cx+130,gy-46); s.stroke();
+    [cx+30,cx+120].forEach(x=>{ s.beginPath(); s.arc(x,gy-14,12,0,TP); s.stroke(); });
+    s.fillStyle=C.beam; s.fillRect(cx-6,gy-38,8,12);
+    for (let j=0;j<5;j++){ const p=((t*.001)+j/5)%1; s.globalAlpha=(1-p)*.8; s.strokeStyle=C.beam; s.lineWidth=2; s.beginPath(); s.arc(cx-6,gy-32,10+p*180,Math.PI-.25,Math.PI+.25); s.stroke(); } s.globalAlpha=1;
+    g.txt('77 GHz FMCW radar',cx+75,gy+28,C.muted,'center',400,14);
+    // feature panels
+    const px=W-250, py=30, pw=120, ph=70;
+    g.txt('Range profile',px,py-6,C.muted,'left',400,14);
+    s.strokeStyle=C.grid; s.strokeRect(px,py,pw,ph);
+    for (let i=0;i<24;i++){ const v=Math.exp(-Math.pow((i-10)/2.2,2))+.25*Math.exp(-Math.pow((i-14-(gi===1?Math.sin(t*.008)*2:0))/1.5,2))+.06*Math.abs(Math.sin(i*1.7+t*.003)); s.fillStyle=C.sig; s.fillRect(px+3+i*4.8,py+ph-3-v*(ph-8),3.6,v*(ph-8)); }
+    g.txt('Micro-Doppler',px,py+ph+24,C.muted,'left',400,14);
+    const my=py+ph+30; s.strokeStyle=C.grid; s.strokeRect(px,my,pw,ph);
+    if (t-specLast>60){ specLast=t; const vel=gi===0?0:gi===1?Math.cos(t*.008):.6*Math.cos(t*.006); const col=[]; for (let k=0;k<16;k++){ const fd=(k-8)/8; col.push(Math.exp(-Math.pow((fd-vel*.8)/.18,2))+.7*Math.exp(-Math.pow(fd/.08,2))); } SPEC.push(col); if (SPEC.length>30) SPEC.shift(); }
+    s.fillStyle='#440154'; s.fillRect(px+1,my+1,pw-2,ph-2);
+    const VIR=[[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]], vir=v=>{ v=clamp(v,0,1)*4; const i=Math.min(3,Math.floor(v)), f=v-i, a=VIR[i], b=VIR[i+1]; return 'rgb('+(a[0]+(b[0]-a[0])*f|0)+','+(a[1]+(b[1]-a[1])*f|0)+','+(a[2]+(b[2]-a[2])*f|0)+')'; };
+    SPEC.forEach((col,ci)=>col.forEach((v,k)=>{ s.fillStyle=vir(v); s.fillRect(px+2+ci*3.9,my+2+k*4.1,3.9,4.1); }));
+    // fusion CNN + output
+    const fx=W-104; s.strokeStyle=C.ink; s.lineWidth=1.5; s.beginPath(); s.roundRect(fx,py+40,80,70,8); s.stroke();
+    g.txt('Fusion',fx+40,py+70,C.ink,'center',600,15); g.txt('CNN',fx+40,py+90,C.ink,'center',600,15);
+    g.ln(px+pw,py+ph/2,fx,py+65,C.muted,1.2); g.ln(px+pw,my+ph/2,fx,py+90,C.muted,1.2);
+    const conf=clamp((gt-600)/1400,0,1);
+    g.txt('Gesture',fx-30,my+ph+40,C.muted,'left',400,14);
+    g.txt(conf>0?G.n:'…',fx-30,my+ph+66,conf>0?C.sig:C.muted,'left',600,20);
+    if (conf>0) g.txt(Math.round(80+conf*16)+'% confidence',fx-30,my+ph+88,C.muted,'left',400,13);
+    return gi; }
+
+  const MAP={tracking:conceptTracking, docking:conceptDocking, yagi:conceptYagi, isotropic:conceptIsotropic, bees:conceptBees, fmcw:conceptFMCW};
+  const items=[...document.querySelectorAll('canvas[data-concept]')].map(cv=>({cv, g:H(cv.getContext('2d')), fn:MAP[cv.dataset.concept], t:0, vis:false}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const it=items.find(i=>i.cv===e.target); if (it) it.vis=e.isIntersecting; }),{rootMargin:'100px'});
+  items.forEach(it=>io.observe(it.cv));
+  function frame(it){ const c=it.cv, s=it.g.s, th=THEMES[c.dataset.concept]; s.clearRect(0,0,c.width,c.height);
+    if (th){ C=th; th.bg(s,c.width,c.height); } it.fn(it.g,it.t,c.width,c.height); }
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still){ items.forEach(it=>{ it.t=7500; frame(it); }); return; }
+  let last=performance.now();
+  (function loop(now){ const dt=Math.min(100,now-last); last=now;
+    if (!document.hidden) items.forEach(it=>{ if (it.vis){ it.t+=dt; frame(it); } });
+    requestAnimationFrame(loop); })(last);
+  window.__conceptFrame = (name,t) => { const it=items.find(i=>i.cv.dataset.concept===name); it.t=t; frame(it); };
+})();
+
+// Publication filters
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('.pub').forEach(p => p.hidden = !(f === 'all' || p.dataset.k === f));
+}));
+
+// Theme toggle
+(function(){
+  const root = document.documentElement, btn = document.getElementById('theme');
+  try { const s = localStorage.getItem('theme'); if (s) root.dataset.theme = s; } catch(e){}
+  btn.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
+    window.__repaintPattern && window.__repaintPattern();
+  });
+})();
+</script>
+</body>
+</html>
