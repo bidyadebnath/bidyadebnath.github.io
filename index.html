@@ -189,7 +189,6 @@ section{border-bottom:0}
 .contact p{margin:0; color:var(--muted)}
 footer{padding:28px 0 40px; color:var(--muted); font-size:.92rem}
 footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
-.theme{background:none; border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:5px 12px; font:inherit; cursor:pointer}
 </style>
 </head>
 <body>
@@ -523,7 +522,6 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
 <footer>
   <div class="wrap">
     <span>© 2026 Bidya Debnath</span>
-    <button class="theme" type="button" id="theme">Switch theme</button>
   </div>
 </footer>
 
@@ -1151,17 +1149,6 @@ document.querySelectorAll('.filters button').forEach(b => b.addEventListener('cl
   document.querySelectorAll('.pub').forEach(p => p.hidden = !(f === 'all' || p.dataset.k === f));
 }));
 
-// Theme toggle
-(function(){
-  const root = document.documentElement, btn = document.getElementById('theme');
-  try { const s = localStorage.getItem('theme'); if (s) root.dataset.theme = s; } catch(e){}
-  btn.addEventListener('click', () => {
-    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
-    window.__repaintPattern && window.__repaintPattern();
-  });
-})();
 </script>
 </body>
 </html>
