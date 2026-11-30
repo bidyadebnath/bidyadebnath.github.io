@@ -166,19 +166,20 @@ section{border-bottom:0}
 
 /* timeline lists */
 .tl{list-style:none; margin:0; padding:0}
-.tl li{display:grid; grid-template-columns:170px 1fr; gap:20px; padding:14px 0; border-top:1px solid var(--line)}
-.tl li:first-child{border-top:0}
+.tl > li{display:grid; grid-template-columns:170px 1fr; gap:20px; padding:14px 0; border-top:1px solid var(--line)}
+.tl > li:first-child{border-top:0}
 .tl .d{color:var(--muted); font-size:.95rem; font-variant-numeric:tabular-nums}
 .tl .d small{font-size:.85rem}
-#mentorship .tl li{grid-template-columns:140px 1fr; gap:14px}
+#mentorship .tl > li{grid-template-columns:140px 1fr; gap:14px}
 #mentorship .tl .d{color:var(--ink); font-weight:600}
 #mentorship .tl .d small{color:var(--muted); font-weight:400}
 #mentorship .prose{margin-bottom:28px}
-@media (max-width:600px){ #mentorship .tl li{grid-template-columns:1fr; gap:2px} }
+@media (max-width:600px){ #mentorship .tl > li{grid-template-columns:1fr; gap:2px} }
 .tl strong{display:block}
 .tl .o{color:var(--muted)}
-.tl ul{margin:6px 0 0; padding-left:1.1em}
-@media (max-width:600px){ .tl li{grid-template-columns:1fr; gap:2px} }
+.tl ul{margin:8px 0 0; padding-left:1.1em; list-style:disc}
+.tl ul li{margin:4px 0}
+@media (max-width:600px){ .tl > li{grid-template-columns:1fr; gap:2px} }
 .cols{display:grid; grid-template-columns:1fr 1fr; gap:40px}
 @media (max-width:860px){ .cols{grid-template-columns:1fr} }
 .cols h3{font-size:1.1rem; font-weight:600; margin:0 0 8px}
@@ -493,7 +494,12 @@ footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wr
         <li><span class="d">May 2024 – present</span><div><strong>Graduate Student Researcher</strong><span class="o">Department of Wildlife, Fisheries and Aquaculture, Mississippi State University</span></div></li>
         <li><span class="d">Jan 2022 – May 2024</span><div><strong>Graduate Research Assistant</strong><span class="o">Department of Electrical and Computer Engineering, Mississippi State University</span></div></li>
         <li><span class="d">Jan 2021 – Jul 2021</span><div><strong>Assistant Engineer, Research and Development</strong><span class="o">Energypac Engineering Ltd., Dhaka, Bangladesh</span>
-          <ul><li>Designed custom cast-resin transformers to client voltage, power, protection, cost, and space requirements.</li><li>Prepared design reports, bills of materials, and validation data for prototype testing.</li></ul></div></li>
+          <ul>
+            <li>Designed custom cast-resin transformers from concept to specification, turning each client's voltage, power, protection, cost, and space needs into buildable designs.</li>
+            <li>Balanced core, winding, and insulation choices against performance targets, material cost, and footprint to meet each client's specifications and applicable standards.</li>
+            <li>Prepared detailed design reports and bills of materials, giving production and procurement teams everything needed to build each unit accurately and on time.</li>
+            <li>Compiled and analyzed validation data for prototype testing, compared measured results with design calculations, and fed the findings back into later designs.</li>
+          </ul></div></li>
         <li><span class="d">Oct 2020 – Dec 2020</span><div><strong>Web Designer</strong><span class="o">NextGen Digitech, Dhaka, Bangladesh</span></div></li>
       </ul>
       <h3 style="font-size:1.1rem; font-weight:600; margin:36px 0 8px">Leadership</h3>
